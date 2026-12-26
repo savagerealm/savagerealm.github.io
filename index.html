@@ -4,316 +4,324 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Savage Realm</title>
-<meta name="claude:search" content="Savage Realm adlı ücretsiz hayvan hayatta kalma oyununun tanıtım sitesi. Gün batımında bir savana çizimi, oynanabilir hayvanların kartları, yavrudan yetişkine büyüme, iki dünya, çevrimiçi sunucular, oyun içi mağaza paketleri ve indirme bölümü var. Hayvan simülasyonu, survival oyunu, oyun ana sayfası.">
+<meta name="claude:search" content="Savage Realm adlı ücretsiz hayvan hayatta kalma oyununun sinematik tanıtım sitesi. Karanlık gün batımı sahnesi, kor parçacıkları, hayvan seçme ekranı, yavrudan yetişkine büyüme kaydırıcısı, iki dünya, çevrimiçi sunucular ve mağaza paketleri var. Survival oyunu ana sayfası, oyun web sitesi.">
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--deep:#140b08;--bark:#22140e;--panel:#2c1a12;--line:rgba(255,220,170,.14);--ink:#fbefd9;--mute:#d8c3a5;--gold:#f2c14e;--ember:#f0902e;--blood:#c8432b;--sand:#f3e2c2;--sandink:#2a170d}
+:root{color-scheme:dark;--bg:#0e0a08;--bg2:#17100c;--card:#1e1510;--line:rgba(255,210,170,.12);--ink:#efe7dc;--mute:#a89a8b;--ember:#ff6a2b;--blood:#d4381f;--glow:#ffb35a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
-a{color:var(--gold)}
-h1,h2,h3{font-family:"Titan One","Arial Black",sans-serif;font-weight:400;line-height:1.05;margin:0}
-h2{font-size:clamp(32px,4.6vw,52px);color:var(--gold)}
-.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.lead{font-size:17px;color:var(--mute);max-width:62ch;margin:14px 0 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:14px;font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
-.btn.gold{background:var(--gold);color:#2a170d;box-shadow:0 4px 0 #a9781c}
-.btn.ghost{background:rgba(20,11,8,.55);color:var(--ink);border:1.5px solid var(--line)}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.02;margin:0;text-transform:uppercase}
+h2{font-size:clamp(38px,5.4vw,66px)}
+h2 em{font-style:normal;color:var(--ember)}
+.band{padding-block:clamp(56px,8vw,120px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);position:relative}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+.kicker{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:18px;color:var(--ember);margin-bottom:10px}
+.lead{font-size:18px;color:var(--mute);max-width:60ch;margin:16px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:20px;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;color:#fff;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:transform .2s,filter .2s}
+.btn.fire{background:linear-gradient(90deg,var(--blood),var(--ember));box-shadow:0 0 40px rgba(255,106,43,.35)}
+.btn.line{background:rgba(255,255,255,.06);outline:1px solid rgba(255,255,255,.25)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.btn[aria-disabled=true]{opacity:.85;cursor:default;box-shadow:none}
+.btn.soon{cursor:default}
+.reveal{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);background:rgba(20,11,8,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Titan One",sans-serif;font-size:20px;letter-spacing:.5px;margin-right:auto}
-nav .brand img{width:36px;height:36px;border-radius:9px}
-nav .links{display:flex;gap:4px;overflow-x:auto}
-nav .links a{color:var(--mute);text-decoration:none;font-weight:700;padding:10px 12px;border-radius:10px;white-space:nowrap}
-nav .links a:hover,nav .links a:focus-visible{color:var(--ink);background:rgba(255,255,255,.06)}
-@media(max-width:640px){nav .brand span{display:none}nav .links a{padding:10px 8px;font-size:15px}}
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px);background:linear-gradient(180deg,rgba(10,7,5,.92),rgba(10,7,5,0));transition:background .3s}
+nav.solid{background:rgba(12,8,6,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .brand{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;color:var(--ink);font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:24px;letter-spacing:1px}
+nav .brand img{width:34px;height:34px;border-radius:8px}
+nav .links{display:flex;gap:2px;overflow-x:auto}
+nav .links a{color:var(--ink);opacity:.8;text-decoration:none;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:18px;text-transform:uppercase;padding:10px 12px;white-space:nowrap}
+nav .links a:hover,nav .links a:focus-visible{opacity:1;color:var(--glow)}
+nav .btn{min-height:42px;font-size:17px;padding:0 18px}
+@media(max-width:760px){nav .brand span,nav .btn{display:none}nav .links a{font-size:16px;padding:10px 7px}}
 </style>
-<nav>
-  <a class="brand" href="#top"><img src="icon.png" alt="Savage Realm ikonu" width="36" height="36"><span>SAVAGE REALM</span></a>
-  <div class="links">
-    <a href="#hayvanlar">Hayvanlar</a>
-    <a href="#ozellikler">Özellikler</a>
-    <a href="#dunyalar">Dünyalar</a>
-    <a href="#magaza">Mağaza</a>
-    <a href="#indir">İndir</a>
-  </div>
+<nav id="nav">
+  <a class="brand" href="#top"><img src="icon.png" alt="" width="34" height="34"><span>SAVAGE REALM</span></a>
+  <div class="links"><a href="#hayvanlar">Hayvanlar</a><a href="#buyume">Büyüme</a><a href="#dunyalar">Dünyalar</a><a href="#magaza">Mağaza</a></div>
+  <a class="btn fire" href="#indir">Oyna</a>
 </nav>
 
 <style>
-.hero{position:relative;min-height:min(92vh,860px);display:grid;place-items:end center;overflow:hidden;background:#2a1110}
-.hero svg.sky{position:absolute;inset:0;width:100%;height:100%}
-.hero .inner{position:relative;z-index:2;width:100%;max-width:1100px;padding:0 max(4vw,16px) clamp(28px,5vw,56px);text-align:center}
-.hero .logo{width:min(980px,100%);margin:0 auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
-.hero .tag{font-family:"Titan One",sans-serif;font-size:clamp(20px,2.6vw,30px);color:var(--ink);margin:6px 0 18px;text-shadow:0 3px 0 rgba(0,0,0,.45)}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.hero .facts{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:18px;color:var(--ink);font-weight:700;font-size:15px;text-shadow:0 2px 6px rgba(0,0,0,.7)}
-.hero .facts span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:2px}
+.hero{position:relative;height:100vh;min-height:620px;max-height:1000px;overflow:hidden;background:#0b0706}
+.hero .scene{position:absolute;inset:0;width:100%;height:100%}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .fog{position:absolute;left:-20%;right:-20%;height:40%;bottom:8%;background:radial-gradient(50% 50% at 50% 50%,rgba(255,170,110,.18),transparent 70%);filter:blur(10px);animation:drift 22s ease-in-out infinite alternate}
+.hero .fog.b{bottom:0;height:30%;opacity:.7;animation-duration:31s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+.hero .beast{position:absolute;right:max(3vw,0px);bottom:7%;width:min(50vw,760px);max-height:72vh;object-fit:contain;object-position:right bottom;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7)) brightness(.95);animation:breathe 6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes breathe{50%{transform:scale(1.015) translateY(-4px)}}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,7,5,.9) 0%,rgba(10,7,5,.55) 38%,rgba(10,7,5,0) 62%),linear-gradient(0deg,var(--bg) 0%,rgba(14,10,8,0) 30%)}
+.hero .copy{position:absolute;left:max(5vw,16px);top:50%;transform:translateY(-44%);max-width:min(620px,90vw);z-index:3}
+.hero h1{font-size:clamp(64px,10vw,150px);line-height:.86;letter-spacing:1px;text-shadow:0 8px 40px rgba(0,0,0,.6)}
+.hero h1 span{display:block;background:linear-gradient(180deg,#fff 30%,#ffb88a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 span+span{background:linear-gradient(180deg,var(--glow),var(--blood));-webkit-background-clip:text;background-clip:text}
+.hero .claw{position:absolute;left:58%;top:4%;width:30%;height:62%;pointer-events:none}
+.hero .claw path{stroke:var(--ember);stroke-width:7;fill:none;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;animation:slash .7s .6s cubic-bezier(.6,0,.3,1) forwards;filter:drop-shadow(0 0 10px rgba(255,106,43,.8))}
+.hero .claw path:nth-child(2){animation-delay:.72s}.hero .claw path:nth-child(3){animation-delay:.84s}
+@keyframes slash{to{stroke-dashoffset:0}}
+.hero p.tag{font-size:clamp(18px,2vw,22px);color:var(--ink);margin:18px 0 26px;max-width:46ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:17px;text-transform:uppercase;color:var(--mute)}
+.hero .meta b{color:var(--ink)}
+.hero .scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;width:26px;height:42px;border:2px solid rgba(255,255,255,.4);border-radius:14px}
+.hero .scroll::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translateY(14px);opacity:0}}
+@media(max-width:760px){.hero .beast{width:110vw;right:-30vw;bottom:4%;opacity:.55}.hero .shade{background:linear-gradient(0deg,var(--bg) 0%,rgba(14,10,8,.4) 60%,rgba(14,10,8,.7) 100%)}.hero .copy{top:auto;bottom:90px;transform:none}}
 </style>
 <header class="hero" id="top">
-  <svg class="sky" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <svg class="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
-      <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c0d17"/><stop offset=".42" stop-color="#5a1f1a"/><stop offset=".72" stop-color="#c4561f"/><stop offset="1" stop-color="#f5a03a"/></linearGradient>
-      <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4c4"/><stop offset=".6" stop-color="#ffc85a"/><stop offset="1" stop-color="#f59a35"/></radialGradient>
-      <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ff8a30" stop-opacity="0"/></radialGradient>
-      <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a3a1e"/><stop offset="1" stop-color="#6a2a16"/></linearGradient>
-      <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a1c10"/><stop offset="1" stop-color="#36140c"/></linearGradient>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0709"/><stop offset=".45" stop-color="#2a0f0c"/><stop offset=".72" stop-color="#7a2a12"/><stop offset=".9" stop-color="#d9601e"/></linearGradient>
+      <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9b0"/><stop offset=".55" stop-color="#ffaa4a"/><stop offset="1" stop-color="#e2561c" stop-opacity="0"/></radialGradient>
     </defs>
-    <rect width="1600" height="900" fill="url(#sk)"/>
-    <circle cx="1040" cy="560" r="420" fill="url(#glow)"/>
-    <circle cx="1040" cy="575" r="190" fill="url(#sun)"/>
-    <g fill="#ffe0a8" opacity=".55"><circle cx="210" cy="120" r="1.6"/><circle cx="420" cy="70" r="1.2"/><circle cx="660" cy="150" r="1.4"/><circle cx="1320" cy="90" r="1.5"/><circle cx="1480" cy="200" r="1.1"/><circle cx="860" cy="60" r="1"/></g>
-    <g fill="#2b0f0c" opacity=".55"><path d="M300 210q14-10 28 0q-14-4-28 0z"/><path d="M345 228q11-8 22 0q-11-3-22 0z"/><path d="M1250 250q12-9 24 0q-12-3-24 0z"/></g>
-    <path d="M0 640 C180 600 320 615 470 628 C640 642 760 600 930 610 C1120 622 1300 590 1600 618 L1600 900 L0 900Z" fill="url(#h1)"/>
-    <g fill="#5a2414"><ellipse cx="1330" cy="590" rx="70" ry="12"/><rect x="1326" y="590" width="6" height="40"/><ellipse cx="610" cy="606" rx="48" ry="9"/><rect x="607" y="606" width="5" height="28"/></g>
-    <path d="M0 700 C220 670 380 690 560 700 C760 712 940 676 1120 688 C1300 700 1450 680 1600 690 L1600 900 L0 900Z" fill="url(#h2)"/>
-    <g fill="#140805">
-      <path d="M0 760 C260 735 520 752 800 748 C1080 744 1340 730 1600 742 L1600 900 L0 900Z"/>
-      <path d="M248 770 C252 710 258 668 262 632 L270 632 C272 670 276 712 282 770Z"/>
-      <path d="M262 640 C232 610 200 580 170 556 L176 550 C208 572 240 598 268 628Z"/>
-      <path d="M268 636 C298 600 330 572 360 548 L366 554 C336 580 306 608 276 640Z"/>
-      <ellipse cx="270" cy="540" rx="190" ry="34"/><ellipse cx="180" cy="552" rx="110" ry="24"/><ellipse cx="380" cy="550" rx="110" ry="22"/><ellipse cx="270" cy="522" rx="120" ry="22"/>
-      <path d="M1418 772 C1421 735 1424 708 1427 688 L1433 688 C1435 712 1438 738 1442 772Z"/>
-      <ellipse cx="1430" cy="682" rx="104" ry="18"/><ellipse cx="1380" cy="690" rx="60" ry="13"/><ellipse cx="1486" cy="690" rx="62" ry="12"/>
-    </g>
-    <g fill="#140805"><path d="M0 820 L14 790 L22 822 L36 784 L46 822 L60 796 L70 824 L86 780 L96 824 L112 798 L122 826 L140 786 L150 826 L168 800 L178 828 L196 790 L206 828L1600 828 L1600 900 L0 900Z"/><path d="M1300 828 L1316 792 L1326 828 L1342 786 L1352 828 L1370 800 L1380 828 L1398 788 L1408 830 L1426 796 L1436 830 L1456 784 L1466 830 L1484 798 L1494 832 L1514 790 L1524 832 L1544 800 L1556 832 L1576 786 L1588 832 L1600 832 L1600 900 L1300 900Z"/></g>
+    <rect width="1600" height="1000" fill="url(#sky)"/>
+    <circle cx="1180" cy="690" r="330" fill="url(#sun)" opacity=".9"/>
+    <path d="M0 760 C220 720 420 740 640 748 C880 756 1080 716 1300 726 C1440 732 1530 722 1600 728 L1600 1000 L0 1000Z" fill="#3a140b"/>
+    <g fill="#2a0d07"><ellipse cx="420" cy="712" rx="90" ry="14"/><rect x="416" y="712" width="7" height="40"/><ellipse cx="1480" cy="702" rx="60" ry="10"/><rect x="1477" y="702" width="5" height="28"/></g>
+    <path d="M0 830 C260 800 520 820 800 812 C1080 804 1330 790 1600 800 L1600 1000 L0 1000Z" fill="#1c0906"/>
+    <g fill="#0d0504"><path d="M150 860 C154 790 160 745 164 712 L172 712 C175 748 180 792 186 860Z"/><ellipse cx="168" cy="702" rx="170" ry="28"/><ellipse cx="90" cy="714" rx="96" ry="20"/><ellipse cx="262" cy="712" rx="98" ry="19"/><ellipse cx="168" cy="686" rx="110" ry="18"/></g>
+    <path d="M0 900 C300 880 700 896 1000 888 C1250 882 1450 874 1600 880 L1600 1000 L0 1000Z" fill="#0b0605"/>
   </svg>
-  <div class="inner">
-    <h1 style="position:absolute;left:-9999px">Savage Realm</h1>
-    <img class="logo" src="logo.webp" alt="Savage Realm logosu: kaplan, ayı, bufalo, kurt, zebra, ceylan ve timsah" width="1200" height="530">
-    <p class="tag">Avla. Büyü. Hayatta kal.</p>
-    <div class="cta">
-      <a class="btn gold" href="#indir">Ücretsiz indir · Çok yakında</a>
-      <a class="btn ghost" href="#hayvanlar">Hayvanları gör</a>
-    </div>
-    <div class="facts"><span>Tamamen ücretsiz</span><span>Windows</span><span>Çevrimiçi · sunucu başına 40 oyuncu</span><span>Yavrudan yetişkine büyü</span></div>
+  <div class="fog"></div><div class="fog b"></div>
+  <img class="beast" src="tiger.webp" alt="Bengal kaplanı" width="1000" height="760">
+  <div class="shade"></div>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="copy">
+    <div class="kicker reveal">Ücretsiz hayvan hayatta kalma oyunu</div>
+    <h1 class="reveal" style="animation-delay:.1s"><span>Savage</span><span>Realm</span></h1>
+    <svg class="claw" viewBox="0 0 200 300" aria-hidden="true"><path d="M150 10 C110 110 80 190 40 290"/><path d="M180 30 C140 130 110 210 72 300"/><path d="M200 60 C168 150 140 228 106 300"/></svg>
+    <p class="tag reveal" style="animation-delay:.25s">Yavru olarak doğ. Avlan, kaç, savaş ve büyü. Vahşi doğanın en güçlüsü olmak için hayatta kal.</p>
+    <div class="cta reveal" style="animation-delay:.4s"><a class="btn fire" href="#indir">Ücretsiz indir</a><a class="btn line" href="#hayvanlar">Hayvanları gör</a></div>
+    <div class="meta reveal" style="animation-delay:.55s"><span><b>Windows</b></span><span><b>40</b> oyuncu / sunucu</span><span><b>10</b> hayvan</span><span><b>2</b> dünya</span></div>
   </div>
+  <div class="scroll" aria-hidden="true"></div>
 </header>
 
 <style>
-.intro{background:var(--bark)}
-.intro .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
-.intro p{font-size:17px;color:var(--mute);margin:16px 0 0}
-.intro .steps{display:grid;gap:10px}
-.intro .step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
-.intro .step b{display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:var(--ember);color:#2a170d;font-family:"Titan One",sans-serif;font-size:22px}
-.intro .step strong{display:block;font-size:18px}
-.intro .step span{color:var(--mute);font-size:15px}
-@media(max-width:820px){.intro .grid{grid-template-columns:minmax(0,1fr)}}
+.select{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.sel{display:grid;grid-template-columns:200px minmax(0,1fr) 340px;gap:20px;margin-top:34px;align-items:stretch}
+.roster{display:grid;gap:8px;align-content:start}
+.roster button{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 12px 6px 6px;background:var(--card);border:1px solid var(--line);color:var(--ink);font:700 17px "Barlow Condensed",sans-serif;text-transform:uppercase;text-align:left;cursor:pointer;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:background .2s,transform .2s}
+.roster button img{width:58px;height:44px;object-fit:contain}
+.roster button:hover{transform:translateX(4px)}
+.roster button[aria-pressed=true]{background:linear-gradient(90deg,var(--blood),var(--ember));border-color:transparent}
+.roster button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.stage{position:relative;min-height:440px;display:grid;place-items:end center;background:radial-gradient(60% 55% at 50% 78%,rgba(255,106,43,.28),transparent 70%),radial-gradient(40% 10% at 50% 92%,rgba(0,0,0,.65),transparent 70%);overflow:hidden}
+.stage .ring{position:absolute;bottom:6%;left:12%;right:12%;height:60px;border-radius:50%;border:2px solid rgba(255,140,70,.55);box-shadow:0 0 40px rgba(255,106,43,.35),inset 0 0 30px rgba(255,106,43,.25)}
+.stage img{position:relative;max-height:400px;width:auto;margin-bottom:5%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.7));transition:opacity .25s,transform .45s cubic-bezier(.2,.8,.2,1);transform-origin:50% 100%}
+.stage img.out{opacity:0;transform:translateX(40px) scale(.96)}
+.stage .name{position:absolute;top:0;left:0;font:800 clamp(56px,8vw,110px)/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:rgba(255,255,255,.05);white-space:nowrap}
+.info{background:var(--card);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:12px}
+.info h3{font-size:40px}
+.info .latin{color:var(--mute);font-style:italic;margin-top:-8px}
+.info p{margin:0;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font:700 14px "Barlow Condensed",sans-serif;text-transform:uppercase;padding:4px 10px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.chips span.hot{background:rgba(255,106,43,.16);border-color:rgba(255,106,43,.5);color:var(--glow)}
+.stat{display:grid;grid-template-columns:80px minmax(0,1fr) 70px;gap:10px;align-items:center;min-height:30px;font:700 15px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.stat .bar{height:8px;background:rgba(255,255,255,.08);overflow:hidden}
+.stat .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blood),var(--glow));transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.stat b{text-align:right;color:var(--ink)}
+.toggle{display:flex;gap:6px}
+.toggle button{flex:1;min-height:44px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink);font:800 16px "Barlow Condensed",sans-serif;text-transform:uppercase;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--ink);color:#120c09}
+.toggle button:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+.skins{display:none;gap:8px;align-items:center;font:700 15px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--mute)}
+.skins.on{display:flex}
+.skins button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);cursor:pointer}
+.skins button[aria-pressed=true]{border-color:var(--glow);box-shadow:0 0 0 3px rgba(255,179,90,.35)}
+.info .price{margin-top:auto;font:800 22px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--glow)}
+.note{color:var(--mute);font-size:14px;margin-top:14px}
+@media(max-width:1000px){.sel{grid-template-columns:minmax(0,1fr)}.roster{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.stage{min-height:320px}.stage img{max-height:300px}}
 </style>
-<section class="band intro">
-  <div class="wrap grid">
-    <div>
-      <h2>Vahşi doğada bir hayvan olarak yaşa</h2>
-      <p>Savage Realm'de bir kaplan, kurt, ayı, bufalo ya da başka bir hayvan olarak doğarsın. Küçücük bir yavru olarak başlarsın; avlanır, su içer, sürüden ve yırtıcılardan kaçar, adım adım büyüyerek savananın en güçlüsü olmaya çalışırsın.</p>
-      <p>Tek başına oynayabilir ya da ücretsiz çevrimiçi sunuculara girip arkadaşlarınla grup kurabilirsin.</p>
-    </div>
-    <div class="steps">
-      <div class="step"><b>1</b><div><strong>Hayvanını seç</strong><span>Etçil, otçul ya da hepçil; erkek ya da dişi.</span></div></div>
-      <div class="step"><b>2</b><div><strong>Yavru olarak doğ</strong><span>Küçük, ince sesli ve savunmasız başlarsın.</span></div></div>
-      <div class="step"><b>3</b><div><strong>Avlan ve hayatta kal</strong><span>Açlık, susuzluk, yorgunluk ve tehlikelerle başa çık.</span></div></div>
-      <div class="step"><b>4</b><div><strong>Büyü ve hükmet</strong><span>%100'e ulaş, tam boy yetişkin ol.</span></div></div>
-    </div>
-  </div>
-</section>
-
-<style>
-.animals{background:var(--deep)}
-.animals .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:28px}
-.card{position:relative;background:linear-gradient(180deg,#3a2216,#1f120c);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.card .pic{height:210px;display:grid;place-items:end center;background:radial-gradient(120% 90% at 50% 100%,#6b3418 0,#2c1810 70%)}
-.card .pic img{max-height:200px;width:auto;object-fit:contain}
-.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card h3{font-size:24px;color:var(--ink)}
-.card .latin{font-style:italic;color:var(--mute);font-size:14px}
-.card p{margin:4px 0 0;color:var(--mute);font-size:15px}
-.card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px}
-.card .tags span{font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
-.card .price{position:absolute;top:12px;right:12px;font-weight:800;font-size:13px;padding:6px 10px;border-radius:999px;background:rgba(20,11,8,.8);color:var(--gold);border:1px solid rgba(242,193,78,.5)}
-.card .price.free{color:#8fe3a0;border-color:rgba(143,227,160,.5)}
-.more{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--mute)}
-.more span{font-weight:800;padding:8px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
-.more span.rare{border-color:#b27cff;color:#d7b9ff}
-</style>
-<section class="band animals" id="hayvanlar">
+<section class="band select" id="hayvanlar">
   <div class="wrap">
-    <h2>Hayvanlar</h2>
-    <p class="lead">Her hayvanın kendi canı, gücü, hızı ve özel yeteneği var. Kurt ve ceylan bedava; diğerlerini oyunda kazandığın altınla açarsın. Değerler tam yetişkin erkek içindir.</p>
-    <div class="cards">
-      <article class="card"><span class="price">18.000 altın</span><div class="pic"><img src="tiger.webp" alt="Bengal kaplanı" loading="lazy"></div><div class="body"><h3>Bengal Kaplanı</h3><span class="latin">Panthera tigris tigris</span><p>Güçlü ve çevik avcı. Pusuya yatar, atılır, ağaçlara tırmanır.</p><div class="tags"><span>Etçil</span><span>260 can</span><span>220 kg</span><span>F · Pusu</span></div></div></article>
-      <article class="card"><span class="price">25.000 altın</span><div class="pic"><img src="bear.webp" alt="Boz ayı" loading="lazy"></div><div class="body"><h3>Boz Ayı</h3><span class="latin">Ursus arctos</span><p>Devasa ve güçlü; et de yer ot da, şahlanıp pençesiyle yere serer.</p><div class="tags"><span>Hepçil</span><span>440 can</span><span>300 kg</span><span>F · Pençe</span></div></div></article>
-      <article class="card"><span class="price">8.000 altın</span><div class="pic"><img src="buffalo.webp" alt="Afrika bufalosu" loading="lazy"></div><div class="body"><h3>Afrika Bufalosu</h3><span class="latin">Syncerus caffer</span><p>İri, inatçı ve tehlikeli; boynuzlarıyla hücum eder.</p><div class="tags"><span>Otçul</span><span>480 can</span><span>750 kg</span><span>F · Hücum</span></div></div></article>
-      <article class="card"><span class="price free">Bedava</span><div class="pic"><img src="wolf.webp" alt="Gri kurt" loading="lazy"></div><div class="body"><h3>Gri Kurt</h3><span class="latin">Canis lupus</span><p>Hızlı ve dayanıklı; atılıp boğazdan ısırır, ulumasıyla ormanı inletir.</p><div class="tags"><span>Etçil</span><span>190 can</span><span>55 kg</span><span>1 · Uluma</span></div></div></article>
-      <article class="card"><span class="price">20.000 altın</span><div class="pic"><img src="crocodile.webp" alt="Tuzlu su timsahı" loading="lazy"></div><div class="body"><h3>Tuzlu Su Timsahı</h3><span class="latin">Crocodylus porosus</span><p>Suda pusu kurar, avını yakalayıp suya çeker ve döndürür.</p><div class="tags"><span>Etçil</span><span>520 can</span><span>1000 kg</span><span>F · Yakala</span></div></div></article>
-      <article class="card"><span class="price">5.000 altın</span><div class="pic"><img src="zebra.webp" alt="Zebra" loading="lazy"></div><div class="body"><h3>Zebra</h3><span class="latin">Equus quagga</span><p>Sürü hayvanı; tehlikede hızla kaçar, sert çifte atar.</p><div class="tags"><span>Otçul</span><span>280 can</span><span>320 kg</span><span>Çifte</span></div></div></article>
-      <article class="card"><span class="price free">Bedava</span><div class="pic"><img src="gazelle.webp" alt="Ceylan" loading="lazy"></div><div class="body"><h3>Ceylan</h3><span class="latin">Aepyceros melampus</span><p>Savananın en hızlı kaçanı; çeviklikle hayatta kalır.</p><div class="tags"><span>Otçul</span><span>130 can</span><span>60 kg</span><span>Çok hızlı</span></div></div></article>
-      <article class="card"><span class="price">8.000 altın</span><div class="pic"><img src="eagle.webp" alt="Kel kartal" loading="lazy"></div><div class="body"><h3>Kel Kartal</h3><span class="latin">Haliaeetus leucocephalus</span><p>Yüksekten süzülür, dalışa geçip küçük avı pençesiyle kapar.</p><div class="tags"><span>Etçil</span><span>120 can</span><span>Uçar</span><span>Space · Uçuş</span></div></div></article>
+    <div class="kicker">Hayvanını seç</div>
+    <h2>Avcı mısın, <em>av mı?</em></h2>
+    <p class="lead">Her hayvanın kendi canı, gücü, hızı ve yeteneği var. Bir hayvan seç, yavru ve yetişkin hâline bak.</p>
+    <div class="sel">
+      <div class="roster" id="roster" role="group" aria-label="Hayvanlar"></div>
+      <div class="stage"><div class="name" id="ghost">Kaplan</div><div class="ring"></div><img id="pic" src="tiger.webp" alt="Bengal kaplanı" width="1000" height="760"></div>
+      <div class="info">
+        <h3 id="aname">Bengal Kaplanı</h3>
+        <div class="latin" id="alatin">Panthera tigris tigris</div>
+        <div class="chips" id="achips"></div>
+        <p id="adesc">Güçlü ve çevik avcı. Pusuya yatar, atılır, ağaçlara tırmanır.</p>
+        <div class="toggle" role="group" aria-label="Yaş"><button id="tAdult" aria-pressed="true">Yetişkin</button><button id="tCub" aria-pressed="false">Yavru</button></div>
+        <div id="stats"></div>
+        <div class="price" id="aprice">18.000 altın</div>
+      </div>
     </div>
-    <div class="more">Ayrıca: <span>Kaya Pitonu · 18.000 altın</span><span class="rare">Mozazor · nadir · 35.000 altın</span></div>
+    <p class="note">Değerler oyundan; tam yetişkin erkek için. Yavruyken hız ve hasar düşüktür. Ayrıca: Kaya Pitonu (18.000 altın) ve nadir Mozazor (35.000 altın).</p>
   </div>
 </section>
 
 <style>
-.grow{background:var(--sand);color:var(--sandink)}
-.grow h2{color:#8a3a12}
-.grow .lead{color:#5b3a22}
-.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:28px}
-.pair{background:#fff6e4;border:1px solid #e2c99c;border-radius:20px;padding:16px}
-.pair .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end;height:200px}
-.pair .row figure{margin:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
-.pair .row img{max-height:170px;width:auto;object-fit:contain}
-.pair figcaption{font-size:13px;font-weight:800;color:#7a5333;margin-top:6px}
-.pair h3{font-size:22px;color:#3a1f0f;margin-top:10px}
-.pair p{margin:4px 0 0;color:#5b3a22;font-size:15px}
-.growbar{margin-top:28px;display:grid;grid-template-columns:30fr 20fr 50fr;border-radius:14px;overflow:hidden;font-weight:800;font-size:14px}
-.growbar div{padding:12px 14px}
-.growbar div:nth-child(1){background:#e8a24a;color:#2a170d}.growbar div:nth-child(2){background:#c9762e;color:#fff6e4}.growbar div:nth-child(3){background:#6a3418;color:#fff6e4}
-.growbar small{display:block;font-weight:600;opacity:.9}
+.grow{background:var(--bg2)}
+.growbox{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:center;margin-top:30px}
+.growstage{position:relative;height:420px;display:grid;place-items:end center;background:radial-gradient(55% 40% at 50% 85%,rgba(255,179,90,.18),transparent 70%)}
+.growstage img{position:absolute;bottom:8%;max-height:360px;width:auto;transform-origin:50% 100%;transition:opacity .15s;filter:drop-shadow(0 18px 26px rgba(0,0,0,.6))}
+.growctl{display:grid;gap:16px}
+.growctl .pct{font:800 clamp(64px,8vw,110px)/1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.growctl .stage-name{font:800 30px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--ember)}
+.growctl input[type=range]{width:100%;height:44px;accent-color:var(--ember);cursor:pointer}
+.growctl .pick{display:flex;flex-wrap:wrap;gap:6px}
+.growctl .pick button{min-height:44px;padding:0 14px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink);font:700 16px "Barlow Condensed",sans-serif;text-transform:uppercase;cursor:pointer}
+.growctl .pick button[aria-pressed=true]{background:var(--ember);border-color:transparent;color:#120c09}
+.phases{display:grid;grid-template-columns:30fr 20fr 50fr;font:700 14px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.phases div{padding:8px 10px;border-top:3px solid}
+.phases div:nth-child(1){border-color:#ffb35a;color:#ffcf98}.phases div:nth-child(2){border-color:#ff6a2b;color:#ffa070}.phases div:nth-child(3){border-color:#d4381f;color:#ff8a70}
+@media(max-width:900px){.growbox{grid-template-columns:minmax(0,1fr)}.growstage{height:320px}.growstage img{max-height:280px}}
 </style>
-<section class="band grow" id="ozellikler">
+<section class="band grow" id="buyume">
   <div class="wrap">
-    <h2>Yavrudan yetişkine</h2>
-    <p class="lead">Herkes yavru olarak doğar. Yavruların vücut oranları, tüy renkleri ve sesleri gerçekteki gibidir; büyüdükçe yetişkin görünümüne kavuşursun.</p>
-    <div class="pairs">
-      <div class="pair"><div class="row"><figure><img src="buffalo_cub.webp" alt="Bufalo buzağısı" loading="lazy"><figcaption>Buzağı</figcaption></figure><figure><img src="buffalo_adult.webp" alt="Yetişkin bufalo" loading="lazy"><figcaption>Yetişkin</figcaption></figure></div><h3>Bufalo</h3><p>Buzağı kızıl-kahverengi ve boynuzsuz doğar; boynuzları büyüdükçe çıkar.</p></div>
-      <div class="pair"><div class="row"><figure><img src="zebra_cub.webp" alt="Zebra tayı" loading="lazy"><figcaption>Tay</figcaption></figure><figure><img src="zebra_adult.webp" alt="Yetişkin zebra" loading="lazy"><figcaption>Yetişkin</figcaption></figure></div><h3>Zebra</h3><p>Tayın çizgileri kahverengidir, bacakları uzundur.</p></div>
-      <div class="pair"><div class="row"><figure><img src="eagle_cub.webp" alt="Genç kartal" loading="lazy"><figcaption>Genç</figcaption></figure><figure><img src="eagle_adult.webp" alt="Yetişkin kartal" loading="lazy"><figcaption>Yetişkin</figcaption></figure></div><h3>Kartal</h3><p>Genç kartal kahverengidir; beyaz başı yetişkin olunca çıkar.</p></div>
+    <div class="kicker">Yavrudan yetişkine</div>
+    <h2>Küçük başla. <em>Efsane ol.</em></h2>
+    <p class="lead">Herkes yavru doğar: büyük kafa, kısa bacak, ince ses. Bufalo buzağısı boynuzsuz ve kızıl-kahve, zebra tayının çizgileri kahverengi. Kaydırıcıyla büyüt.</p>
+    <div class="growbox">
+      <div class="growstage"><img id="gCub" src="buffalo_cub.webp" alt="Bufalo yavrusu" width="1000" height="760"><img id="gAdult" src="buffalo.webp" alt="Yetişkin bufalo" width="1000" height="760"></div>
+      <div class="growctl">
+        <div class="pick" id="gpick" role="group" aria-label="Hayvan"></div>
+        <div><div class="pct"><span id="gPct">5</span>%</div><div class="stage-name" id="gStage">Yavru</div></div>
+        <label for="gRange" style="font-weight:700">Büyüme</label>
+        <input id="gRange" type="range" min="0" max="100" value="5">
+        <div class="phases"><div>Yavru</div><div>Geçiş</div><div>Genç · Yetişkin</div></div>
+      </div>
     </div>
-    <div class="growbar"><div>%0–30<small>Yavru rengi, ince ses</small></div><div>%30–50<small>Geçiş</small></div><div>%50–100<small>Genç → yetişkin</small></div></div>
   </div>
 </section>
 
 <style>
-.feat{background:var(--bark)}
-.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:28px}
-.feat .f{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
-.feat .f svg{width:44px;height:44px;margin-bottom:10px}
-.feat .f h3{font-size:22px;color:var(--ink)}
-.feat .f p{margin:8px 0 0;color:var(--mute);font-size:15px}
-.bignum{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
-.bignum div{font-family:"Titan One",sans-serif;font-size:clamp(34px,4vw,48px);color:var(--gold);line-height:1}
-.bignum small{display:block;font-family:"Nunito Sans",sans-serif;font-size:15px;color:var(--mute);margin-top:6px;font-weight:700}
+.feat{background:var(--bg)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:2px;margin-top:34px;background:var(--line)}
+.f{position:relative;background:var(--bg);padding:30px 28px;overflow:hidden;transition:background .3s}
+.f::before{content:"";position:absolute;inset:auto -40% -60% auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,106,43,.22),transparent 70%);opacity:0;transition:opacity .4s}
+.f:hover{background:#140e0b}.f:hover::before{opacity:1}
+.f .n{font:800 56px/1 "Barlow Condensed",sans-serif;color:var(--ember)}
+.f h3{font-size:28px;margin-top:8px}
+.f p{color:var(--mute);margin:10px 0 0}
+.counters{display:flex;flex-wrap:wrap;gap:20px 56px;margin-top:44px}
+.counters div{font:800 clamp(48px,6vw,80px)/1 "Barlow Condensed",sans-serif}
+.counters small{display:block;font:700 16px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--mute);margin-top:6px}
 </style>
 <section class="band feat">
   <div class="wrap">
-    <h2>Neler var?</h2>
-    <div class="feats">
-      <div class="f"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#f0902e"/><path d="M4 24h40M24 4c7 6 7 34 0 40M24 4c-7 6-7 34 0 40" stroke="#2a170d" stroke-width="3" fill="none"/></svg><h3>Ücretsiz çevrimiçi sunucular</h3><p>Her dünyada 3 sunucu, her sunucuda 40 oyuncu. Aynı hava ve saat, sohbet, grup kurma ve diğer oyuncularla savaş.</p></div>
-      <div class="f"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40c4-14 10-22 16-22s12 8 16 22" fill="#c8432b"/><circle cx="17" cy="12" r="4" fill="#f2c14e"/><circle cx="31" cy="12" r="4" fill="#f2c14e"/><circle cx="10" cy="20" r="3.5" fill="#f2c14e"/><circle cx="38" cy="20" r="3.5" fill="#f2c14e"/></svg><h3>Gerçekçi avlanma</h3><p>Pusuya yat, atıl, avını yakala ve ağzında taşı. Koku alarak avının izini sür.</p></div>
-      <div class="f"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 30a10 10 0 1 1 6-18 12 12 0 0 1 22 6 8 8 0 0 1-2 16H14" fill="#d8c3a5"/><path d="M16 36l-3 6M24 36l-3 6M32 36l-3 6" stroke="#5ab0f0" stroke-width="3" stroke-linecap="round"/></svg><h3>Mevsimler ve hava</h3><p>Yağmur mevsimi, kuraklık, rüzgâr ve sis. Gece ve gündüz döngüsü hayatta kalmayı değiştirir.</p></div>
-      <div class="f"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="16" cy="30" rx="9" ry="6" fill="#8a5a36"/><ellipse cx="32" cy="28" rx="11" ry="7" fill="#a8703f"/><path d="M14 30v8M18 30v8M28 28v10M36 28v10" stroke="#5a3a20" stroke-width="2.5"/><circle cx="42" cy="22" r="4" fill="#a8703f"/></svg><h3>Canlı sürüler</h3><p>Zebra, bufalo ve ceylan sürüleri yavrularıyla dolaşır, tehlikede birlikte kaçar.</p></div>
-      <div class="f"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l14 6v12c0 9-6 15-14 18-8-3-14-9-14-18V12z" fill="#e9ecef"/><path d="M18 18l6 10 6-10" stroke="#2a170d" stroke-width="3" fill="none"/></svg><h3>Nadir skinler</h3><p>Beyaz ve siyah kaplan, albino ve altın timsah, kutup kurdu ve daha fazlası.</p></div>
-      <div class="f"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="none" stroke="#f2c14e" stroke-width="4"/><path d="M24 12v12l8 6" stroke="#f2c14e" stroke-width="4" stroke-linecap="round" fill="none"/></svg><h3>Kayıt ve hesap</h3><p>18 hayvanlık slot. Hesapla girersen ilerlemen buluta kaydedilir, başka bilgisayarda devam edersin.</p></div>
+    <div class="kicker">Neler var</div>
+    <h2>Vahşi doğa <em>yaşıyor</em></h2>
+    <div class="fgrid">
+      <div class="f"><div class="n">40</div><h3>Ücretsiz çevrimiçi sunucular</h3><p>Her dünyada 3 sunucu, her sunucuda 40 oyuncu. Aynı hava, aynı gece-gündüz; sohbet et, grup kur, savaş.</p></div>
+      <div class="f"><div class="n">F</div><h3>Pusu ve av</h3><p>Otların arasında sinsice yaklaş, atıl, avını yakala ve ağzında taşı. Koku alarak izini sür.</p></div>
+      <div class="f"><div class="n">☁</div><h3>Mevsimler ve hava</h3><p>Yağmur mevsimi, kuraklık, rüzgâr, sis. Her mevsim su ve av bulmayı değiştirir.</p></div>
+      <div class="f"><div class="n">∞</div><h3>Canlı sürüler</h3><p>Zebra, bufalo ve ceylan sürüleri yavrularıyla dolaşır; tehlikede birlikte kaçar, bufalolar geri saldırır.</p></div>
+      <div class="f"><div class="n">◆</div><h3>Nadir skinler</h3><p>Beyaz ve siyah kaplan, albino ve altın timsah, kutup ve kara kurt, zümrüt piton.</p></div>
+      <div class="f"><div class="n">18</div><h3>Bulut kaydı</h3><p>18 hayvanlık slot. Hesabınla girersen ilerlemen buluta kaydedilir, her bilgisayarda devam edersin.</p></div>
     </div>
-    <div class="bignum"><div>10<small>oynanabilir hayvan</small></div><div>2<small>dünya</small></div><div>40<small>oyuncu / sunucu</small></div><div>18<small>hayvan slotu</small></div></div>
+    <div class="counters"><div data-to="10">0<small>Oynanabilir hayvan</small></div><div data-to="2">0<small>Dünya</small></div><div data-to="40">0<small>Oyuncu / sunucu</small></div><div data-to="1000">0<small>Kilo: en ağır hayvan</small></div></div>
   </div>
 </section>
 
 <style>
-.worlds{background:var(--deep)}
-.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:28px}
-.world{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
-.world svg{display:block;width:100%;height:auto;aspect-ratio:16/8}
-.world .body{padding:18px 20px 22px}
-.world h3{font-size:30px;color:var(--gold)}
-.world .sub{color:var(--mute);font-weight:700}
-.world p{margin:8px 0 0;color:var(--ink)}
-.world .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.world .tags span{font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.worlds{background:var(--bg2)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px;margin-top:34px}
+.world{position:relative;min-height:440px;overflow:hidden;display:flex;align-items:flex-end;isolation:isolate}
+.world svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.world:hover svg{transform:scale(1.06)}
+.world::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(10,7,5,.95) 0%,rgba(10,7,5,.1) 60%)}
+.world .body{padding:28px}
+.world h3{font-size:48px}
+.world p{color:var(--ink);opacity:.85;margin:6px 0 12px}
+.world .chips span{background:rgba(0,0,0,.35)}
 </style>
 <section class="band worlds" id="dunyalar">
   <div class="wrap">
-    <h2>İki dünya</h2>
+    <div class="kicker">İki dünya</div>
+    <h2>Savanadan <em>ormana</em></h2>
     <div class="wgrid">
       <article class="world">
-        <svg viewBox="0 0 800 400" aria-hidden="true"><defs><linearGradient id="ws" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e98a3a"/><stop offset="1" stop-color="#ffd38a"/></linearGradient></defs><rect width="800" height="400" fill="url(#ws)"/><circle cx="560" cy="230" r="70" fill="#fff0c2"/><path d="M0 260 C200 240 400 255 800 245 L800 400 L0 400Z" fill="#c9883f"/><path d="M0 300 C220 285 520 300 800 292 L800 400 L0 400Z" fill="#a2652b"/><g fill="#3a1d0e"><rect x="186" y="200" width="7" height="70"/><ellipse cx="190" cy="198" rx="80" ry="14"/><rect x="636" y="230" width="5" height="40"/><ellipse cx="638" cy="228" rx="50" ry="9"/></g><g fill="#2a1408"><ellipse cx="380" cy="290" rx="22" ry="9"/><rect x="366" y="292" width="3" height="14"/><rect x="392" y="292" width="3" height="14"/><circle cx="400" cy="282" r="6"/><ellipse cx="440" cy="294" rx="18" ry="8"/><rect x="430" y="296" width="3" height="12"/><rect x="450" y="296" width="3" height="12"/></g><path d="M0 345 C260 330 560 350 800 338 L800 400 L0 400Z" fill="#6e3f1a"/></svg>
-        <div class="body"><h3>Savana</h3><div class="sub">Afrika ovası</div><p>Geniş otlaklar, akasyalar, sahil, nehir ve bataklık.</p><div class="tags"><span>Ova</span><span>Sahil</span><span>Nehirler</span><span>Bataklık</span></div></div>
+        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="a1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a140e"/><stop offset=".6" stop-color="#d4622a"/><stop offset="1" stop-color="#ffc06a"/></linearGradient></defs><rect width="800" height="500" fill="url(#a1)"/><circle cx="560" cy="300" r="90" fill="#ffe2a0" opacity=".9"/><path d="M0 330 C220 310 480 325 800 315 L800 500 L0 500Z" fill="#8a4a20"/><g fill="#1a0a05"><rect x="196" y="250" width="8" height="90"/><ellipse cx="200" cy="248" rx="96" ry="16"/><rect x="646" y="292" width="5" height="40"/><ellipse cx="648" cy="290" rx="52" ry="9"/></g><path d="M0 380 C260 360 560 380 800 368 L800 500 L0 500Z" fill="#3a1a0a"/><g fill="#120604"><ellipse cx="400" cy="372" rx="24" ry="9"/><rect x="386" y="374" width="3" height="16"/><rect x="410" y="374" width="3" height="16"/><circle cx="422" cy="364" r="6"/><ellipse cx="460" cy="376" rx="20" ry="8"/><rect x="450" y="378" width="3" height="14"/><rect x="470" y="378" width="3" height="14"/></g></svg>
+        <div class="body"><h3>Savana</h3><p>Afrika ovası: geniş otlaklar, akasyalar, sahil, nehir ve bataklık.</p><div class="chips"><span>Ova</span><span>Sahil</span><span>Nehirler</span><span>Bataklık</span></div></div>
       </article>
       <article class="world">
-        <svg viewBox="0 0 800 400" aria-hidden="true"><defs><linearGradient id="wf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb8b0"/><stop offset="1" stop-color="#d9e2cf"/></linearGradient></defs><rect width="800" height="400" fill="url(#wf)"/><path d="M380 0 L330 400 L470 400 L420 0Z" fill="#fff8dc" opacity=".35"/><g fill="#6f8f80"><path d="M60 300 L100 150 L140 300Z"/><path d="M640 300 L690 140 L740 300Z"/><path d="M520 300 L550 190 L580 300Z"/></g><path d="M0 290 C240 280 560 292 800 284 L800 400 L0 400Z" fill="#5d7a5c"/><g fill="#2c4636"><path d="M0 340 L60 120 L120 340Z"/><path d="M150 340 L200 160 L250 340Z"/><path d="M660 340 L720 110 L780 340Z"/><path d="M560 340 L600 180 L640 340Z"/></g><ellipse cx="400" cy="345" rx="120" ry="16" fill="#b9d2d6"/><path d="M0 360 C260 350 540 366 800 354 L800 400 L0 400Z" fill="#1d3226"/></svg>
-        <div class="body"><h3>Karma Orman</h3><div class="sub">Çam ve meşe ormanı</div><p>Sık ağaçlar, eğrelti otları, sisli tepeler, göl ve dere.</p><div class="tags"><span>Sık orman</span><span>Sis</span><span>Göl</span><span>Tepeler</span></div></div>
+        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="a2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2420"/><stop offset="1" stop-color="#9fb2a4"/></linearGradient></defs><rect width="800" height="500" fill="url(#a2)"/><path d="M360 0 L300 500 L500 500 L440 0Z" fill="#fff6d8" opacity=".22"/><g fill="#4e6a5c"><path d="M80 360 L130 160 L180 360Z"/><path d="M600 360 L660 140 L720 360Z"/><path d="M500 360 L540 220 L580 360Z"/></g><path d="M0 350 C240 340 560 352 800 344 L800 500 L0 500Z" fill="#33493c"/><g fill="#101c16"><path d="M0 420 L70 140 L140 420Z"/><path d="M160 420 L220 180 L280 420Z"/><path d="M650 420 L720 120 L790 420Z"/><path d="M540 420 L590 200 L640 420Z"/></g><ellipse cx="400" cy="420" rx="140" ry="18" fill="#a9c4c6" opacity=".7"/><path d="M0 450 C260 440 540 456 800 444 L800 500 L0 500Z" fill="#0b130f"/></svg>
+        <div class="body"><h3>Karma Orman</h3><p>Çam ve meşe ormanı: sık ağaçlar, eğrelti otları, sisli tepeler, göl ve dere.</p><div class="chips"><span>Sık orman</span><span>Sis</span><span>Göl</span><span>Tepeler</span></div></div>
       </article>
     </div>
   </div>
 </section>
 
 <style>
-.store{background:var(--bark)}
-.packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:28px}
-.pack{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.store{background:var(--bg)}
+.packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px;margin-top:34px}
+.pack{position:relative;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.pack:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(255,106,43,.18)}
 .pack img{aspect-ratio:1;width:100%;object-fit:cover}
-.pack .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
-.pack strong{font-size:17px}
-.pack .btn{margin-top:auto;min-height:44px;font-size:15px}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:22px}
-.how div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--mute);font-size:15px}
-.how b{color:var(--gold);font-family:"Titan One",sans-serif;font-weight:400;margin-right:6px}
-.note{margin-top:16px;color:var(--mute);font-size:14px}
+.pack .body{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pack strong{font:800 22px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.pack .btn{margin-top:auto;min-height:46px;font-size:18px}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:24px}
+.steps3 div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;color:var(--mute)}
+.steps3 b{display:grid;place-items:center;width:44px;height:44px;background:var(--ember);color:#120c09;font:800 22px "Barlow Condensed",sans-serif}
 </style>
 <section class="band store" id="magaza">
   <div class="wrap">
-    <h2>Mağaza</h2>
-    <p class="lead">Oyun tamamen ücretsiz; her şeyi oyunda kazandığın altınla alabilirsin. Desteklemek istersen altın paketleri ve özel skinler var.</p>
+    <div class="kicker">Mağaza</div>
+    <h2>Desteğin <em>bizi büyütür</em></h2>
+    <p class="lead">Oyun tamamen ücretsiz; her şey oyunda kazanılan altınla da alınır. Desteklemek istersen:</p>
     <div class="packs">
-      <div class="pack"><img src="pack_gold_s.webp" alt="Küçük Altın Kesesi, 2.500 altın" loading="lazy"><div class="body"><strong>Küçük Altın Kesesi</strong><a class="btn gold" href="https://www.shopier.com/54322262">Satın al · 49,99 TL</a></div></div>
-      <div class="pack"><img src="pack_gold_m.webp" alt="Altın Sandığı, 8.000 altın" loading="lazy"><div class="body"><strong>Altın Sandığı</strong><a class="btn gold" href="https://www.shopier.com/54707732">Satın al · 99,99 TL</a></div></div>
-      <div class="pack"><img src="pack_gold_l.webp" alt="Hazine, 20.000 altın" loading="lazy"><div class="body"><strong>Hazine</strong><a class="btn gold" href="https://www.shopier.com/54707844">Satın al · 199,99 TL</a></div></div>
-      <div class="pack"><img src="pack_skin_white.webp" alt="Beyaz Kaplan skini" loading="lazy"><div class="body"><strong>Beyaz Kaplan</strong><a class="btn gold" href="https://www.shopier.com/54707876">Satın al · 79,99 TL</a></div></div>
-      <div class="pack"><img src="pack_skin_black.webp" alt="Siyah Kaplan skini" loading="lazy"><div class="body"><strong>Siyah Kaplan</strong><a class="btn gold" href="https://www.shopier.com/54707901">Satın al · 99,99 TL</a></div></div>
+      <div class="pack"><img src="pack_gold_s.webp" alt="Küçük Altın Kesesi, 2.500 altın" loading="lazy"><div class="body"><strong>Küçük Altın Kesesi</strong><a class="btn fire" href="https://www.shopier.com/54322262">49,99 TL</a></div></div>
+      <div class="pack"><img src="pack_gold_m.webp" alt="Altın Sandığı, 8.000 altın" loading="lazy"><div class="body"><strong>Altın Sandığı</strong><a class="btn fire" href="https://www.shopier.com/54707732">99,99 TL</a></div></div>
+      <div class="pack"><img src="pack_gold_l.webp" alt="Hazine, 20.000 altın" loading="lazy"><div class="body"><strong>Hazine</strong><a class="btn fire" href="https://www.shopier.com/54707844">199,99 TL</a></div></div>
+      <div class="pack"><img src="pack_skin_white.webp" alt="Beyaz Kaplan skini" loading="lazy"><div class="body"><strong>Beyaz Kaplan</strong><a class="btn fire" href="https://www.shopier.com/54707876">79,99 TL</a></div></div>
+      <div class="pack"><img src="pack_skin_black.webp" alt="Siyah Kaplan skini" loading="lazy"><div class="body"><strong>Siyah Kaplan</strong><a class="btn fire" href="https://www.shopier.com/54707901">99,99 TL</a></div></div>
     </div>
-    <div class="how">
-      <div><b>1</b>Paketi seç; ödeme güvenli Shopier sayfasında yapılır.</div>
-      <div><b>2</b>Ödemeden sonra e-postana tek kullanımlık bir kod gelir.</div>
-      <div><b>3</b>Oyunda DÜKKAN › Kodum var · KOD GİR ekranına kodu yaz.</div>
-    </div>
-    <p class="note">Kart bilgin oyuna hiç girmez; ödemeyi Shopier alır. Her kod bir kez kullanılır.</p>
+    <div class="steps3"><div><b>1</b>Paketi seç, Shopier'de güvenle öde.</div><div><b>2</b>E-postana tek kullanımlık kod gelir.</div><div><b>3</b>Oyunda DÜKKAN › KOD GİR ekranına yaz.</div></div>
   </div>
 </section>
 
 <style>
-.dl{background:linear-gradient(180deg,#5a1f1a,#2a1110);text-align:center}
-.dl img{width:96px;height:96px;margin:0 auto 18px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.dl .lead{margin:14px auto 0}
-.dl .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
-.dl small{display:block;margin-top:14px;color:var(--mute);font-size:14px}
+.dl{background:radial-gradient(70% 90% at 50% 100%,#5a1d10 0%,#1a0d09 60%,var(--bg) 100%);text-align:center;overflow:hidden}
+.dl img.icon{width:120px;height:120px;margin:0 auto 22px;border-radius:26px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 20px 60px rgba(255,106,43,.35);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.dl .lead{margin:16px auto 0}
+.dl .cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.dl .btn.soon{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 70px rgba(255,106,43,.6)}}
+.dl small{display:block;color:var(--mute);margin-top:16px}
 </style>
 <section class="band dl" id="indir">
   <div class="wrap">
-    <img src="icon256.webp" alt="Savage Realm ikonu" width="96" height="96">
-    <h2>Ücretsiz indir</h2>
+    <img class="icon" src="icon256.webp" alt="Savage Realm ikonu" width="120" height="120">
+    <h2>Vahşi doğa <em>seni bekliyor</em></h2>
     <p class="lead">Savage Realm çok yakında indirilebilecek. Windows için, tamamen ücretsiz.</p>
-    <div class="cta"><span class="btn gold" aria-disabled="true">Çok yakında</span><a class="btn ghost" href="#magaza">Mağazaya göz at</a></div>
-    <small>İndirme bağlantısı hazır olduğunda bu sayfaya eklenecek.</small>
+    <div class="cta"><span class="btn fire soon" aria-disabled="true">Çok yakında</span><a class="btn line" href="#magaza">Mağaza</a></div>
+    <small>İndirme bağlantısı hazır olduğunda burada olacak.</small>
   </div>
 </section>
 
 <style>
-footer{background:#0d0705;color:var(--mute);font-size:14px}
-footer .top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-footer .brand{display:flex;align-items:center;gap:10px;font-family:"Titan One",sans-serif;color:var(--ink);font-size:20px}
+footer{background:#080605;color:var(--mute);font-size:14px}
+footer .top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer .brand{display:flex;align-items:center;gap:10px;font:800 24px "Barlow Condensed",sans-serif;color:var(--ink)}
 footer .brand img{width:40px;height:40px;border-radius:10px}
-footer details{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
-footer summary{cursor:pointer;font-weight:800;color:var(--ink);min-height:44px;display:flex;align-items:center}
+footer details{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+footer summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--ink)}
 footer ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px}
 </style>
 <footer class="band">
   <div class="wrap">
-    <div class="top">
-      <div class="brand"><img src="icon.png" alt="" width="40" height="40">SAVAGE REALM</div>
-      <div>Poyraz tarafından yapıldı · Godot Engine ile</div>
-    </div>
+    <div class="top"><div class="brand"><img src="icon.png" alt="" width="40" height="40">SAVAGE REALM</div><div>Poyraz tarafından yapıldı · Godot Engine ile</div></div>
     <details>
       <summary>Kullanılan içerikler ve lisanslar</summary>
       <ul>
@@ -324,11 +332,75 @@ footer ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px}
         <li>Mozazor modeli: "Tylosaurus", Julian Johnson-Mortimer, Sketchfab, CC BY 4.0. Sadeleştirildi, iskelet ve çene eklendi.</li>
         <li>Doku, gökyüzü (HDRI), kaya ve çam dokuları: Poly Haven (polyhaven.com), CC0.</li>
         <li>Ayı sesleri: U.S. Fish &amp; Wildlife Service, OpenGameArt "Bear Growls", CC0. Ayak sesleri: "Fantozzi's Footsteps", Fantozzi, CC0.</li>
-        <li>Logo yazı tipi: Titan One, SIL Open Font License. Oyun motoru: Godot Engine, MIT lisansı.</li>
+        <li>Yazı tipleri: Barlow ve Barlow Condensed, Titan One (logo), SIL Open Font License. Oyun motoru: Godot Engine, MIT lisansı.</li>
       </ul>
     </details>
   </div>
 </footer>
 
+<script>
+{
+const A=[
+ {k:"tiger",tr:"Kaplan",n:"Bengal Kaplanı",l:"Panthera tigris tigris",d:"Etçil",desc:"Güçlü ve çevik avcı. Pusuya yatar, atılır, ağaçlara tırmanır, kükremesiyle ormanı inletir.",hp:260,bite:29,run:35,spr:55,kg:220,p:"18.000 altın",sk:["F · Pusu","Q · Tırmanma","1 · Kükreme"]},
+ {k:"bear",tr:"Ayı",n:"Boz Ayı",l:"Ursus arctos",d:"Hepçil",desc:"Devasa ve güçlü; et de yer ot da. Şahlanıp pençesiyle yere serer.",hp:440,bite:25,run:32,spr:51,kg:300,p:"25.000 altın",sk:["F · Pençe","1 · Şahlanma","E · Et ve ot"]},
+ {k:"buffalo",tr:"Bufalo",n:"Afrika Bufalosu",l:"Syncerus caffer",d:"Otçul",desc:"İri, inatçı ve tehlikeli. Boynuzlarıyla hücum eder; aslanlar bile ondan çekinir.",hp:480,bite:16,run:29,spr:47,kg:750,p:"8.000 altın",sk:["F · Hücum","E · Otlama"]},
+ {k:"wolf",tr:"Kurt",n:"Gri Kurt",l:"Canis lupus",d:"Etçil",desc:"Hızlı ve dayanıklı. Atılıp boğazdan ısırır, ulumasıyla sürüsünü çağırır.",hp:190,bite:17,run:37,spr:60,kg:55,p:"Bedava",sk:["F · Atıl ve ısır","1 · Uluma"]},
+ {k:"crocodile",tr:"Timsah",n:"Tuzlu Su Timsahı",l:"Crocodylus porosus",d:"Etçil",desc:"Dünyanın en büyük sürüngeni. Suda pusu kurar, avını suya çekip döndürür.",hp:520,bite:28,run:17,spr:28,kg:1000,p:"20.000 altın",sk:["F · Yakala","Ölüm döndürmesi"]},
+ {k:"zebra",tr:"Zebra",n:"Zebra",l:"Equus quagga",d:"Otçul",desc:"Sürü hayvanı; tehlikede hızla kaçar, yaklaşanı sert bir çifteyle karşılar.",hp:280,bite:10,run:35,spr:55,kg:320,p:"5.000 altın",sk:["Çifte","E · Otlama"]},
+ {k:"gazelle",tr:"Ceylan",n:"Ceylan",l:"Aepyceros melampus",d:"Otçul",desc:"Savananın en hızlı kaçanı. Çeviklik ve dikkatle hayatta kalır.",hp:130,bite:7,run:39,spr:62,kg:60,p:"Bedava",sk:["Çok hızlı","Çifte"]},
+ {k:"eagle",tr:"Kartal",n:"Kel Kartal",l:"Haliaeetus leucocephalus",d:"Etçil",desc:"Gökyüzünün avcısı. Yüksekten süzülür, dalışa geçip küçük avı pençesiyle kapar.",hp:120,bite:12,run:0,spr:0,kg:5,p:"8.000 altın",sk:["Space · Uçuş","Sol tık · Dalış"]}
+];
+const $=id=>document.getElementById(id);
+let cur=0,cub=false;
+const MAX={hp:520,bite:29,spr:62};
+$("roster").innerHTML=A.map((a,i)=>`<button aria-pressed="${i===0}" data-i="${i}"><img src="${a.k}.webp" alt="" loading="lazy">${a.tr}</button>`).join("");
+function bar(label,val,max,shown){return `<div class="stat"><span>${label}</span><div class="bar"><i data-w="${Math.max(4,Math.round(val/max*100))}"></i></div><b>${shown}</b></div>`}
+function show(){
+  const a=A[cur],f=cub?.5:1,sp=cub?.6:1;
+  const src=`${a.k}${cub?"_cub":""}.webp`;
+  const pic=$("pic");pic.classList.add("out");
+  setTimeout(()=>{pic.src=src;pic.alt=a.n+(cub?" yavrusu":"");pic.style.transform=cub?"scale(.72)":"";pic.classList.remove("out")},180);
+  $("ghost").textContent=a.tr;$("aname").textContent=a.n;$("alatin").textContent=a.l;$("adesc").textContent=a.desc;$("aprice").textContent=a.p;
+  $("achips").innerHTML=`<span class="hot">${a.d}</span>`+a.sk.map(s=>`<span>${s}</span>`).join("");
+  $("stats").innerHTML=bar("Can",a.hp,MAX.hp,a.hp)+bar("Hasar",a.bite*f,MAX.bite,Math.round(a.bite*f))+(a.spr?bar("Sprint",a.spr*sp,MAX.spr,Math.round(a.spr*sp)+" km/s"):bar("Sprint",40,100,"Uçar"))+`<div class="stat"><span>Kilo</span><div></div><b>${cub?"yavru":a.kg+" kg"}</b></div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll("#stats i").forEach(i=>i.style.width=i.dataset.w+"%")));
+  document.querySelectorAll("#roster button").forEach((b,i)=>b.setAttribute("aria-pressed",i===cur));
+  $("tAdult").setAttribute("aria-pressed",!cub);$("tCub").setAttribute("aria-pressed",cub);
+}
+$("roster").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=+b.dataset.i;show()});
+$("tAdult").onclick=()=>{cub=false;show()};$("tCub").onclick=()=>{cub=true;show()};
+document.addEventListener("keydown",e=>{const r=$("hayvanlar").getBoundingClientRect();if(r.top>innerHeight||r.bottom<0||e.target.closest("input"))return;if(e.key==="ArrowDown"||e.key==="ArrowRight"){cur=(cur+1)%A.length;show()}if(e.key==="ArrowUp"||e.key==="ArrowLeft"){cur=(cur+A.length-1)%A.length;show()}});
+show();
+
+const G=[["buffalo","Bufalo"],["zebra","Zebra"],["tiger","Kaplan"],["wolf","Kurt"],["bear","Ayı"],["gazelle","Ceylan"]];
+let gk="buffalo";
+$("gpick").innerHTML=G.map(([k,t])=>`<button aria-pressed="${k===gk}" data-k="${k}">${t}</button>`).join("");
+function grow(){
+  const v=+$("gRange").value,t=v/100;
+  const sc=v<50?.45+.15*(v/50):.82+.18*((v-50)/50);
+  const cubA=v<30?1:v<55?1-(v-30)/25:0;
+  $("gCub").style.opacity=cubA;$("gAdult").style.opacity=1-cubA;
+  $("gCub").style.transform=$("gAdult").style.transform=`scale(${sc})`;
+  $("gPct").textContent=v;$("gStage").textContent=v<30?"Yavru":v<50?"Büyüyen yavru":v<100?"Genç":"Yetişkin";
+}
+$("gRange").addEventListener("input",grow);
+$("gpick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;gk=b.dataset.k;$("gCub").src=`${gk}_cub.webp`;$("gAdult").src=`${gk}.webp`;document.querySelectorAll("#gpick button").forEach(x=>x.setAttribute("aria-pressed",x===b));grow()});
+grow();
+
+const nav=$("nav");addEventListener("scroll",()=>nav.classList.toggle("solid",scrollY>60),{passive:true});
+
+const cs=document.querySelectorAll(".counters div[data-to]");
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.unobserve(en.target);const el=en.target,to=+el.dataset.to,sm=el.querySelector("small"),t0=performance.now();const step=n=>{const k=Math.min(1,(n-t0)/1200),v=Math.round(to*(1-(1-k)**3));el.firstChild.nodeValue=v.toLocaleString("tr-TR");if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.4});
+cs.forEach(c=>{c.firstChild.nodeValue=matchMedia("(prefers-reduced-motion: reduce)").matches?(+c.dataset.to).toLocaleString("tr-TR"):"0";io.observe(c)});
+
+const cv=$("embers"),cx=cv.getContext("2d");let W=0,H=0,P=[];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function size(){W=cv.width=cv.clientWidth*devicePixelRatio;H=cv.height=cv.clientHeight*devicePixelRatio}
+const ro=new ResizeObserver(size);ro.observe(cv);
+for(let i=0;i<70;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*2+.6,s:Math.random()*.0012+.0004,w:Math.random()*6.28,a:Math.random()*.6+.3});
+function tick(){cx.clearRect(0,0,W,H);for(const p of P){p.y-=p.s;p.w+=.02;if(p.y<-.02){p.y=1.02;p.x=Math.random()}const x=(p.x+Math.sin(p.w)*.01)*W,y=p.y*H;cx.beginPath();cx.arc(x,y,p.r*devicePixelRatio,0,6.28);cx.fillStyle=`rgba(255,${140+Math.round(p.a*80)},70,${p.a*(1-Math.abs(.5-p.y))})`;cx.fill()}if(!reduce)requestAnimationFrame(tick)}
+tick();
+}
+</script>
 </body>
 </html>
