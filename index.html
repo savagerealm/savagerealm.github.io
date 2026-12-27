@@ -99,6 +99,7 @@ nav .links a{flex:none}
   <div class="head"><img src="icon.png" alt=""><h3 id="authTitle">Hesap</h3><button class="x" type="button" data-close aria-label="Kapat">✕</button></div>
   <div class="body">
     <div class="tabs" role="tablist"><button type="button" role="tab" id="tabIn" aria-selected="true">Giriş yap</button><button type="button" role="tab" id="tabUp" aria-selected="false">Kayıt ol</button></div>
+    <p id="buyNote" hidden style="margin:0 0 14px;padding:10px 12px;border:1px solid var(--ember);background:rgba(255,106,40,.1);font-weight:600">Satın almak için önce giriş yap ya da hesap aç. Altını hesabına eklerken bu hesabı kullanacaksın.</p>
     <form id="authForm" novalidate>
       <label for="aMail">E-posta</label><input id="aMail" type="email" autocomplete="email" required>
       <label for="aPass">Şifre</label><input id="aPass" type="password" autocomplete="current-password" required minlength="6">
@@ -505,7 +506,11 @@ async function token(){
   try{take(await post("https://securetoken.googleapis.com/v1/token?key="+KEY,"grant_type=refresh_token&refresh_token="+encodeURIComponent(auth.rt),true));return auth.id}
   catch(e){if(e.message!=="NETWORK"){auth=null;store.set(null);paint()}return null}
 }
-let mode="in";
+let mode="in",pendingBuy=null;
+/* Mağaza: giriş yapmadan Shopier açılmaz */
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href*="shopier.com"]');if(!a||auth)return;
+  e.preventDefault();pendingBuy=a.href;setMode("in");$("buyNote").hidden=false;$("authDlg").showModal();$("aMail").focus()},true);
+$("authDlg").addEventListener("close",()=>{$("buyNote").hidden=true;if(!auth)pendingBuy=null});
 function setMode(m){mode=m;$("tabIn").setAttribute("aria-selected",m==="in");$("tabUp").setAttribute("aria-selected",m==="up");$("pass2Wrap").hidden=m!=="up";$("authGo").textContent=m==="in"?"Giriş yap":"Hesap aç";$("aPass").autocomplete=m==="in"?"current-password":"new-password";$("authTitle").textContent=m==="in"?"Giriş yap":"Kayıt ol";msg("")}
 function msg(t,ok){const m=$("authMsg");m.textContent=t;m.className="msg"+(t?(ok?" ok":" err"):"")}
 $("tabIn").onclick=()=>setMode("in");$("tabUp").onclick=()=>setMode("up");
@@ -520,7 +525,7 @@ $("authForm").addEventListener("submit",async e=>{
     if(mode==="up"){post(AUTH+"sendOobCode?key="+KEY,{requestType:"VERIFY_EMAIL",idToken:auth.id}).catch(()=>{});msg("Hesabın açıldı! Doğrulama e-postası gönderildi.",true)}
     else msg("Giriş yapıldı.",true);
     $("aPass").value="";$("aPass2").value="";paint();
-    setTimeout(()=>{$("authDlg").close();if(REQUIRE_LOGIN)gate(false);openMe()},700);
+    setTimeout(()=>{$("authDlg").close();if(REQUIRE_LOGIN)gate(false);if(pendingBuy){const u=pendingBuy;pendingBuy=null;location.href=u}else openMe()},700);
   }catch(err){msg(errText(err.message))}
   finally{$("authGo").disabled=false}
 });
@@ -531,7 +536,7 @@ document.querySelectorAll("dialog.acct").forEach(d=>d.addEventListener("click",e
 $("logout").onclick=()=>{auth=null;store.set(null);paint();$("meDlg").close();if(REQUIRE_LOGIN)gate(true)};
 const ICO=$("acctBtn").querySelector("svg").outerHTML;
 function paint(){const b=$("acctBtn");b.innerHTML=ICO+(auth?'<span class="dot"></span>':'')+'<span class="t"></span>';b.querySelector(".t").textContent=auth?(auth.email||"Hesabım").split("@")[0]:"Giriş yap";b.setAttribute("aria-label",auth?"Hesabım":"Giriş yap")}
-$("acctBtn").onclick=()=>auth?openMe():(setMode("in"),$("authDlg").showModal());
+$("acctBtn").onclick=()=>auth?openMe():(pendingBuy=null,$("buyNote").hidden=true,setMode("in"),$("authDlg").showModal());
 /* Oyunun kayıt dosyası (Godot ConfigFile) okunur: altın, hayvanlar, skinler */
 function parseCfg(txt){const out={};let sec="";const lines=String(txt).split(/\r?\n/);let key=null,buf="";
   const flush=()=>{if(key!==null){let v=buf.trim().replace(/PackedStringArray\(/g,"[").replace(/Array\[[A-Za-z]+\]\(/g,"[").replace(/\)\s*$/,m=>m).replace(/&"/g,'"');try{(out[sec]=out[sec]||{})[key]=JSON.parse(v.replace(/\(\s*(?=[\]\s,])/g,""))}catch(e){(out[sec]=out[sec]||{})[key]=v}}key=null;buf=""};
