@@ -114,7 +114,8 @@ nav .links a{flex:none}
 <dialog class="acct wide" id="meDlg" aria-labelledby="meTitle">
   <div class="head"><img src="icon.png" alt=""><h3 id="meTitle">Hesabım</h3><button class="x" type="button" data-close aria-label="Kapat">✕</button></div>
   <div class="body">
-    <p style="margin:0 0 14px;color:var(--mute)" id="meMail"></p>
+    <p style="margin:0 0 6px;color:var(--mute)" id="meMail"></p>
+    <p style="margin:0 0 14px;font-weight:700;color:#6fdc8f" id="meClan"></p>
     <div class="stats"><div class="stat2"><b id="meGold">–</b><span>Altın</span></div><div class="stat2"><b id="mePets">–</b><span>Hayvan</span></div><div class="stat2"><b id="meSkins">–</b><span>Skin</span></div></div>
     <div class="pets" id="mePetList"></div>
     <form id="nickForm" style="margin-top:18px" novalidate>
@@ -298,7 +299,7 @@ nav .links a{flex:none}
     <div class="kicker">Neler var</div>
     <h2>Vahşi doğa <em>yaşıyor</em></h2>
     <div class="fgrid">
-      <div class="f"><div class="n">40</div><h3>Ücretsiz çevrimiçi sunucular</h3><p>3 sunucu, her sunucuda 40 oyuncu. Aynı hava, aynı gece-gündüz; sohbet et, grup kur, savaş.</p></div>
+      <div class="f"><div class="n">40</div><h3>Ücretsiz çevrimiçi sunucular</h3><p>3 sunucu, her sunucuda 40 oyuncu. Aynı hava, aynı gece-gündüz; sohbet et, grup kur, klanını kur, savaş.</p></div>
       <div class="f"><div class="n">F</div><h3>Pusu ve av</h3><p>Otların arasında sinsice yaklaş, atıl, avını yakala ve ağzında taşı. Koku alarak izini sür.</p></div>
       <div class="f"><div class="n">☁</div><h3>Mevsimler ve hava</h3><p>Yağmur mevsimi, kuraklık, rüzgâr, sis. Her mevsim su ve av bulmayı değiştirir.</p></div>
       <div class="f"><div class="n">∞</div><h3>Canlı sürüler</h3><p>Zebra, bufalo ve ceylan sürüleri yavrularıyla dolaşır; tehlikede birlikte kaçar, bufalolar geri saldırır.</p></div>
@@ -375,6 +376,7 @@ nav .links a{flex:none}
       <button type="button" role="tab" data-cat="h" aria-selected="true">En çok av</button>
       <button type="button" role="tab" data-cat="d" aria-selected="false">En uzun yaşam</button>
       <button type="button" role="tab" data-cat="k" aria-selected="false">Oyuncu avı</button>
+      <button type="button" role="tab" data-cat="clan" aria-selected="false">Klanlar</button>
     </div>
     <ol class="lblist" id="lbList" aria-live="polite"></ol>
     <p class="lbnote" id="lbNote"></p>
@@ -572,7 +574,7 @@ $("forgot").onclick=async()=>{const mail=$("aMail").value.trim();if(!mail)return
   try{await post(AUTH+"sendOobCode?key="+KEY,{requestType:"PASSWORD_RESET",email:mail});msg("Şifre sıfırlama e-postası gönderildi. Gelen kutunu (ve spam klasörünü) kontrol et.",true)}catch(err){msg(errText(err.message))}};
 document.querySelectorAll("dialog.acct [data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
 document.querySelectorAll("dialog.acct").forEach(d=>d.addEventListener("click",e=>{if(e.target===d&&!(REQUIRE_LOGIN&&!auth))d.close()}));
-$("logout").onclick=()=>{auth=null;store.set(null);paint();$("meDlg").close();if(REQUIRE_LOGIN)gate(true)};
+$("logout").onclick=()=>{myClan=null;auth=null;store.set(null);paint();$("meDlg").close();if(REQUIRE_LOGIN)gate(true)};
 const ICO=$("acctBtn").querySelector("svg").outerHTML;
 function paint(){const b=$("acctBtn");b.innerHTML=ICO+(auth?'<span class="dot"></span>':'')+'<span class="t"></span>';b.querySelector(".t").textContent=auth?(auth.email||"Hesabım").split("@")[0]:"Giriş yap";b.setAttribute("aria-label",auth?"Hesabım":"Giriş yap")}
 $("acctBtn").onclick=()=>auth?openMe():(pendingBuy=null,$("buyNote").hidden=true,setMode("in"),$("authDlg").showModal());
@@ -586,7 +588,7 @@ const short=n=>{n=+n||0;return n>=1e6?(Math.floor(n/1e4)/100).toString().replace
 async function openMe(){
   $("meDlg").showModal();$("meMail").textContent=auth?auth.email:"";$("meGold").textContent="…";$("mePets").textContent="…";$("meSkins").textContent="…";$("mePetList").innerHTML="";$("meNote").textContent="Kayıt yükleniyor...";
   const t=await token();if(!t){$("meNote").textContent="Bağlanılamadı. Biraz sonra tekrar dene.";return}
-  $("nickMsg").textContent="";loadNick();
+  $("nickMsg").textContent="";loadNick();loadClan();
   try{const r=await fetch(DB+"/saves/"+auth.uid+".json?auth="+encodeURIComponent(t));const d=await r.json();
     if(!d||!d.data){$("meGold").textContent="0";$("mePets").textContent="0";$("meSkins").textContent="0";$("meNote").textContent="Henüz oyunda kaydın yok. Oyunu açıp bu hesapla giriş yapınca hayvanların burada görünür.";return}
     const c=parseCfg(d.data),w=c.wallet||{},a=c.animals||{};const slots=Array.isArray(a.slots)?a.slots:[];
@@ -600,19 +602,20 @@ async function openMe(){
 /* ---------- LİDERLİK (oyunla ortak: /lb) ---------- */
 const SPN={tiger:"Kaplan",bear:"Ayı",buffalo:"Bufalo",wolf:"Kurt",crocodile:"Timsah",zebra:"Zebra",gazelle:"Ceylan",eagle:"Kartal",python:"Piton",lion:"Aslan"};
 const UNIT={h:"av",d:"gün",k:"oyuncu"};
-let lbCat="h";
+let lbCat="h",myClan=null;
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 async function loadLb(cat){
   lbCat=cat;const L=$("lbList");if(!L)return;
   document.querySelectorAll(".lbtabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.cat===cat));
   L.innerHTML='<li class="lbempty" style="display:block;border:0;background:none">Yükleniyor...</li>';$("lbNote").textContent="";
-  try{const r=await fetch(DB+'/lb.json?orderBy=%22'+cat+'%22&limitToLast=10');if(!r.ok)throw new Error(r.status);const d=await r.json()||{};
-    const rows=Object.entries(d).filter(([,v])=>v&&typeof v==="object").map(([id,v])=>({id,n:String(v.n||"?").slice(0,16),sp:String(v.sp||""),v:+v[cat]||0})).sort((a,b)=>b.v-a.v);
+  const isClan=cat==="clan";
+  try{const r=await fetch(DB+(isClan?'/clb.json?orderBy=%22h%22&limitToLast=10':'/lb.json?orderBy=%22'+cat+'%22&limitToLast=10'));if(!r.ok)throw new Error(r.status);const d=await r.json()||{};
+    const rows=Object.entries(d).filter(([,v])=>v&&typeof v==="object").map(([id,v])=>isClan?({id,n:"["+String(v.g||"?").slice(0,4)+"] "+String(v.n||"?").slice(0,20),sp:"",sub:(+v.c||1)+" üye",v:+v.h||0}):({id,n:String(v.n||"?").slice(0,16),sp:String(v.sp||""),sub:SPN[String(v.sp||"")]||"",v:+v[cat]||0})).sort((a,b)=>b.v-a.v);
     if(lbCat!==cat)return;
     if(!rows.length){L.innerHTML='<li class="lbempty" style="display:block;border:0;background:none">Henüz kimse yok. İlk sen ol!</li>';return}
-    const me=auth&&auth.uid;
-    L.innerHTML=rows.map((x,i)=>`<li class="${x.id===me?"me":""}"><span class="rk">${i+1}</span><img src="${IMG.has(x.sp)?""+x.sp+".webp":"icon256.webp"}" alt="" loading="lazy"><span class="nm">${esc(x.n)}${x.id===me?" (sen)":""}<small>${SPN[x.sp]||""}</small></span><span class="val">${x.v}</span></li>`).join("");
-    $("lbNote").textContent="İlk 10 · "+({h:"toplam av",d:"yaşanan gün",k:"avlanan oyuncu"}[cat]);
+    const me=isClan?myClan:(auth&&auth.uid);
+    L.innerHTML=rows.map((x,i)=>`<li class="${x.id===me?"me":""}"><span class="rk">${i+1}</span><img src="${IMG.has(x.sp)?""+x.sp+".webp":"icon256.webp"}" alt="" loading="lazy"><span class="nm">${esc(x.n)}${x.id===me?(isClan?" (klanın)":" (sen)"):""}<small>${esc(x.sub)}</small></span><span class="val">${x.v}</span></li>`).join("");
+    $("lbNote").textContent="İlk 10 · "+({h:"toplam av",d:"yaşanan gün",k:"avlanan oyuncu",clan:"klan üyelerinin toplam avı · klan kurmak oyunda 1.000 altın"}[cat]);
   }catch(e){if(lbCat===cat){L.innerHTML='<li class="lbempty" style="display:block;border:0;background:none">Liderlik tablosu çok yakında açılıyor.</li>'}}
 }
 document.querySelectorAll(".lbtabs button").forEach(b=>b.onclick=()=>loadLb(b.dataset.cat));
@@ -621,6 +624,9 @@ if("IntersectionObserver" in window&&$("liderlik")){const io=new IntersectionObs
 const BADX=["aq","amk","mk","oç","oc","göt","got","sg","sik","piç","pic"],BADC=["sikt","siki","sike","sikm","siks","orosp","yarra","amına","amina","amcı","pezevenk","kahpe","ibne","gavat","fuck","shit","bitch","dick","pussy","nigg"];
 function nickErr(n){n=n.trim();if(n.length<3||n.length>16)return"İsim 3-16 harf olmalı.";if(!/^[a-zA-ZçÇğĞıİöÖşŞüÜqQwWxX0-9_ .]+$/.test(n))return"Sadece harf, rakam, boşluk, _ ve nokta.";
   const low=n.replace(/I/g,"ı").replace(/İ/g,"i").toLowerCase().replace(/[ _.]/g,"");if(BADX.includes(low)||BADC.some(b=>low.includes(b)))return"Bu isim kullanılamaz.";return""}
+async function loadClan(){const t=await token();$("meClan").textContent="";if(!t)return;try{const c=await (await fetch(DB+"/cu/"+auth.uid+".json?auth="+encodeURIComponent(t))).json();myClan=c||null;
+  if(!c){$("meClan").textContent="Klan: yok (oyunda O → KLAN ile 1.000 altına kurabilirsin)";$("meClan").style.color="var(--mute)";return}
+  const i=await (await fetch(DB+"/clb/"+c+".json")).json();$("meClan").style.color="#6fdc8f";$("meClan").textContent=i?("Klan: ["+i.g+"] "+i.n+" · "+i.c+" üye · "+i.h+" av"):"Klan: var"}catch(e){}}
 async function loadNick(){const t=await token();if(!t)return;try{const r=await fetch(DB+"/lb/"+auth.uid+"/n.json?auth="+encodeURIComponent(t));const n=await r.json();$("nickIn").value=n||"";$("nickIn").placeholder=n?"":"Oyuncu"+auth.uid.slice(0,4).toUpperCase()}catch(e){}}
 $("nickForm").addEventListener("submit",async e=>{e.preventDefault();const n=$("nickIn").value.trim(),m=$("nickMsg");const er=nickErr(n);if(er){m.textContent=er;m.className="msg err";return}
   m.textContent="Kaydediliyor...";m.className="msg ok";const t=await token();if(!t){m.textContent="Bağlanılamadı.";m.className="msg err";return}
