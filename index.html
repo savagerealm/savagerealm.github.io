@@ -49,7 +49,7 @@ nav .btn{min-height:42px;font-size:17px;padding:0 18px}
 </style>
 <nav id="nav">
   <a class="brand" href="#top"><img src="icon.png" alt="" width="34" height="34"><span>SAVAGE REALM</span></a>
-  <div class="links"><a href="#hayvanlar">Hayvanlar</a><a href="#buyume">Büyüme</a><a href="#dunyalar">Dünya</a><a href="#magaza">Mağaza</a></div>
+  <div class="links"><a href="#hayvanlar">Hayvanlar</a><a href="#buyume">Büyüme</a><a href="#dunyalar">Dünya</a><a href="#liderlik">Liderlik</a><a href="#magaza">Mağaza</a></div>
   <button class="acct-btn" id="acctBtn" type="button" aria-label="Giriş yap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="t">Giriş yap</span></button>
   <a class="btn fire" href="#indir">Oyna</a>
 </nav>
@@ -117,6 +117,11 @@ nav .links a{flex:none}
     <p style="margin:0 0 14px;color:var(--mute)" id="meMail"></p>
     <div class="stats"><div class="stat2"><b id="meGold">–</b><span>Altın</span></div><div class="stat2"><b id="mePets">–</b><span>Hayvan</span></div><div class="stat2"><b id="meSkins">–</b><span>Skin</span></div></div>
     <div class="pets" id="mePetList"></div>
+    <form id="nickForm" style="margin-top:18px" novalidate>
+      <label for="nickIn">Liderlik adın</label>
+      <div style="display:flex;gap:8px"><input id="nickIn" maxlength="16" autocomplete="nickname" style="flex:1"><button class="btn line" type="submit" style="width:auto;margin:0;min-height:48px">Kaydet</button></div>
+      <div class="msg" id="nickMsg" role="status" aria-live="polite"></div>
+    </form>
     <p class="note" id="meNote"></p>
     <button class="btn line" type="button" id="logout" style="margin-top:18px">Çıkış yap</button>
   </div>
@@ -343,7 +348,41 @@ nav .links a{flex:none}
 </section>
 
 <style>
-.store{background:var(--bg)}
+.lbsec{background:var(--bg)}
+.lbtabs{display:flex;gap:8px;margin:28px 0 18px;flex-wrap:wrap}
+.lbtabs button{min-height:46px;padding:0 22px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink);font:800 18px "Barlow Condensed",sans-serif;text-transform:uppercase;cursor:pointer}
+.lbtabs button[aria-selected=true]{background:linear-gradient(90deg,var(--blood),var(--ember));border-color:transparent}
+.lbtabs button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.lblist{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-width:760px}
+.lblist li{display:grid;grid-template-columns:52px 54px 1fr auto;align-items:center;gap:12px;padding:8px 16px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.lblist li.me{border-color:var(--glow);background:rgba(255,140,40,.1)}
+.lblist .rk{font:800 26px "Barlow Condensed",sans-serif;text-align:center;color:var(--mute)}
+.lblist li:nth-child(1) .rk{color:#f2c14e}.lblist li:nth-child(2) .rk{color:#cfd3da}.lblist li:nth-child(3) .rk{color:#cd8a4e}
+.lblist img{width:54px;height:40px;object-fit:contain}
+.lblist .nm{font-weight:700;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lblist .nm small{display:block;color:var(--mute);font-weight:600;font-size:13px}
+.lblist .val{font:800 28px "Barlow Condensed",sans-serif;color:var(--glow)}
+.lbempty{color:var(--mute);padding:18px 0}
+.lbnote{color:var(--mute);margin-top:16px;font-size:15px}
+@media(max-width:560px){.lblist li{grid-template-columns:38px 44px 1fr auto;gap:8px;padding:8px 10px}.lblist img{width:44px}.lblist .val{font-size:24px}}
+</style>
+<section class="band lbsec" id="liderlik">
+  <div class="wrap">
+    <div class="kicker">Liderlik</div>
+    <h2>Ormanın <em>en iyileri</em></h2>
+    <p class="lead">Oyunda hesabınla oynayan herkes burada sıralanır. Oyunda O tuşu → Liderlik ile de bakabilirsin.</p>
+    <div class="lbtabs" role="tablist">
+      <button type="button" role="tab" data-cat="h" aria-selected="true">En çok av</button>
+      <button type="button" role="tab" data-cat="d" aria-selected="false">En uzun yaşam</button>
+      <button type="button" role="tab" data-cat="k" aria-selected="false">Oyuncu avı</button>
+    </div>
+    <ol class="lblist" id="lbList" aria-live="polite"></ol>
+    <p class="lbnote" id="lbNote"></p>
+  </div>
+</section>
+
+<style>
+.store{background:var(--bg2)}
 .packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px;margin-top:34px}
 .pack{position:relative;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
 .pack:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(255,106,43,.18)}
@@ -547,6 +586,7 @@ const short=n=>{n=+n||0;return n>=1e6?(Math.floor(n/1e4)/100).toString().replace
 async function openMe(){
   $("meDlg").showModal();$("meMail").textContent=auth?auth.email:"";$("meGold").textContent="…";$("mePets").textContent="…";$("meSkins").textContent="…";$("mePetList").innerHTML="";$("meNote").textContent="Kayıt yükleniyor...";
   const t=await token();if(!t){$("meNote").textContent="Bağlanılamadı. Biraz sonra tekrar dene.";return}
+  $("nickMsg").textContent="";loadNick();
   try{const r=await fetch(DB+"/saves/"+auth.uid+".json?auth="+encodeURIComponent(t));const d=await r.json();
     if(!d||!d.data){$("meGold").textContent="0";$("mePets").textContent="0";$("meSkins").textContent="0";$("meNote").textContent="Henüz oyunda kaydın yok. Oyunu açıp bu hesapla giriş yapınca hayvanların burada görünür.";return}
     const c=parseCfg(d.data),w=c.wallet||{},a=c.animals||{};const slots=Array.isArray(a.slots)?a.slots:[];
@@ -556,6 +596,36 @@ async function openMe(){
     const when=d.t?new Date(d.t*1000).toLocaleString("tr-TR"):"";$("meNote").textContent=when?"Son kayıt: "+when+" (oyundan bulut kaydı)":"";
   }catch(e){$("meNote").textContent="Kayıt okunamadı."}
 }
+
+/* ---------- LİDERLİK (oyunla ortak: /lb) ---------- */
+const SPN={tiger:"Kaplan",bear:"Ayı",buffalo:"Bufalo",wolf:"Kurt",crocodile:"Timsah",zebra:"Zebra",gazelle:"Ceylan",eagle:"Kartal",python:"Piton",lion:"Aslan"};
+const UNIT={h:"av",d:"gün",k:"oyuncu"};
+let lbCat="h";
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function loadLb(cat){
+  lbCat=cat;const L=$("lbList");if(!L)return;
+  document.querySelectorAll(".lbtabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.cat===cat));
+  L.innerHTML='<li class="lbempty" style="display:block;border:0;background:none">Yükleniyor...</li>';$("lbNote").textContent="";
+  try{const r=await fetch(DB+'/lb.json?orderBy=%22'+cat+'%22&limitToLast=10');if(!r.ok)throw new Error(r.status);const d=await r.json()||{};
+    const rows=Object.entries(d).filter(([,v])=>v&&typeof v==="object").map(([id,v])=>({id,n:String(v.n||"?").slice(0,16),sp:String(v.sp||""),v:+v[cat]||0})).sort((a,b)=>b.v-a.v);
+    if(lbCat!==cat)return;
+    if(!rows.length){L.innerHTML='<li class="lbempty" style="display:block;border:0;background:none">Henüz kimse yok. İlk sen ol!</li>';return}
+    const me=auth&&auth.uid;
+    L.innerHTML=rows.map((x,i)=>`<li class="${x.id===me?"me":""}"><span class="rk">${i+1}</span><img src="${IMG.has(x.sp)?""+x.sp+".webp":"icon256.webp"}" alt="" loading="lazy"><span class="nm">${esc(x.n)}${x.id===me?" (sen)":""}<small>${SPN[x.sp]||""}</small></span><span class="val">${x.v}</span></li>`).join("");
+    $("lbNote").textContent="İlk 10 · "+({h:"toplam av",d:"yaşanan gün",k:"avlanan oyuncu"}[cat]);
+  }catch(e){if(lbCat===cat){L.innerHTML='<li class="lbempty" style="display:block;border:0;background:none">Liderlik tablosu çok yakında açılıyor.</li>'}}
+}
+document.querySelectorAll(".lbtabs button").forEach(b=>b.onclick=()=>loadLb(b.dataset.cat));
+if("IntersectionObserver" in window&&$("liderlik")){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();loadLb("h")}},{rootMargin:"300px"});io.observe($("liderlik"))}else loadLb("h");
+/* liderlik adı (Hesabım) */
+const BADX=["aq","amk","mk","oç","oc","göt","got","sg","sik","piç","pic"],BADC=["sikt","siki","sike","sikm","siks","orosp","yarra","amına","amina","amcı","pezevenk","kahpe","ibne","gavat","fuck","shit","bitch","dick","pussy","nigg"];
+function nickErr(n){n=n.trim();if(n.length<3||n.length>16)return"İsim 3-16 harf olmalı.";if(!/^[a-zA-ZçÇğĞıİöÖşŞüÜqQwWxX0-9_ .]+$/.test(n))return"Sadece harf, rakam, boşluk, _ ve nokta.";
+  const low=n.replace(/I/g,"ı").replace(/İ/g,"i").toLowerCase().replace(/[ _.]/g,"");if(BADX.includes(low)||BADC.some(b=>low.includes(b)))return"Bu isim kullanılamaz.";return""}
+async function loadNick(){const t=await token();if(!t)return;try{const r=await fetch(DB+"/lb/"+auth.uid+"/n.json?auth="+encodeURIComponent(t));const n=await r.json();$("nickIn").value=n||"";$("nickIn").placeholder=n?"":"Oyuncu"+auth.uid.slice(0,4).toUpperCase()}catch(e){}}
+$("nickForm").addEventListener("submit",async e=>{e.preventDefault();const n=$("nickIn").value.trim(),m=$("nickMsg");const er=nickErr(n);if(er){m.textContent=er;m.className="msg err";return}
+  m.textContent="Kaydediliyor...";m.className="msg ok";const t=await token();if(!t){m.textContent="Bağlanılamadı.";m.className="msg err";return}
+  try{const r=await fetch(DB+"/lb/"+auth.uid+".json?auth="+encodeURIComponent(t),{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({n,t:{".sv":"timestamp"}})});if(!r.ok)throw new Error(r.status);m.textContent="Kaydedildi. Oyunda da bu isim görünecek.";m.className="msg ok";loadLb(lbCat)}
+  catch(err){m.textContent="Kaydedilemedi. Biraz sonra tekrar dene.";m.className="msg err"}});
 function gate(on){if(on&&!auth){setMode("in");$("authDlg").showModal()}}
 paint();if(REQUIRE_LOGIN)gate(true);
 }
