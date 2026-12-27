@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Savage Realm</title>
-<meta name="claude:search" content="Savage Realm adlı ücretsiz hayvan hayatta kalma oyununun sinematik tanıtım sitesi. Karanlık gün batımı sahnesi, kor parçacıkları, hayvan seçme ekranı, yavrudan yetişkine büyüme kaydırıcısı, iki dünya, çevrimiçi sunucular ve mağaza paketleri var. Survival oyunu ana sayfası, oyun web sitesi.">
+<meta name="claude:search" content="Savage Realm adlı ücretsiz hayvan hayatta kalma oyununun sinematik tanıtım sitesi. Sisli karma orman sahnesi, kor parçacıkları, hayvan seçme ekranı, yavrudan yetişkine büyüme kaydırıcısı, şelale, karlı dağ ve bataklık bölgeleri, çevrimiçi sunucular ve mağaza paketleri var. Survival oyunu ana sayfası, oyun web sitesi.">
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +49,7 @@ nav .btn{min-height:42px;font-size:17px;padding:0 18px}
 </style>
 <nav id="nav">
   <a class="brand" href="#top"><img src="icon.png" alt="" width="34" height="34"><span>SAVAGE REALM</span></a>
-  <div class="links"><a href="#hayvanlar">Hayvanlar</a><a href="#buyume">Büyüme</a><a href="#dunyalar">Dünyalar</a><a href="#magaza">Mağaza</a></div>
+  <div class="links"><a href="#hayvanlar">Hayvanlar</a><a href="#buyume">Büyüme</a><a href="#dunyalar">Dünya</a><a href="#magaza">Mağaza</a></div>
   <a class="btn fire" href="#indir">Oyna</a>
 </nav>
 
@@ -83,16 +83,20 @@ nav .btn{min-height:42px;font-size:17px;padding:0 18px}
 <header class="hero" id="top">
   <svg class="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0709"/><stop offset=".45" stop-color="#2a0f0c"/><stop offset=".72" stop-color="#7a2a12"/><stop offset=".9" stop-color="#d9601e"/></linearGradient>
-      <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9b0"/><stop offset=".55" stop-color="#ffaa4a"/><stop offset="1" stop-color="#e2561c" stop-opacity="0"/></radialGradient>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0a0c"/><stop offset=".5" stop-color="#2a1610"/><stop offset=".78" stop-color="#8a3a16"/><stop offset=".95" stop-color="#e0702a"/></linearGradient>
+      <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7b0"/><stop offset=".5" stop-color="#ffa64a"/><stop offset="1" stop-color="#e2561c" stop-opacity="0"/></radialGradient>
+      <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".22"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></linearGradient>
+      <g id="pine"><path d="M0 0 L-9 22 L-4 22 L-15 46 L-6 46 L-20 74 L-7 74 L-26 104 L-3 104 L-3 120 L3 120 L3 104 L26 104 L7 74 L20 74 L6 46 L15 46 L4 22 L9 22 Z"/></g>
     </defs>
     <rect width="1600" height="1000" fill="url(#sky)"/>
-    <circle cx="1180" cy="690" r="330" fill="url(#sun)" opacity=".9"/>
-    <path d="M0 760 C220 720 420 740 640 748 C880 756 1080 716 1300 726 C1440 732 1530 722 1600 728 L1600 1000 L0 1000Z" fill="#3a140b"/>
-    <g fill="#2a0d07"><ellipse cx="420" cy="712" rx="90" ry="14"/><rect x="416" y="712" width="7" height="40"/><ellipse cx="1480" cy="702" rx="60" ry="10"/><rect x="1477" y="702" width="5" height="28"/></g>
-    <path d="M0 830 C260 800 520 820 800 812 C1080 804 1330 790 1600 800 L1600 1000 L0 1000Z" fill="#1c0906"/>
-    <g fill="#0d0504"><path d="M150 860 C154 790 160 745 164 712 L172 712 C175 748 180 792 186 860Z"/><ellipse cx="168" cy="702" rx="170" ry="28"/><ellipse cx="90" cy="714" rx="96" ry="20"/><ellipse cx="262" cy="712" rx="98" ry="19"/><ellipse cx="168" cy="686" rx="110" ry="18"/></g>
-    <path d="M0 900 C300 880 700 896 1000 888 C1250 882 1450 874 1600 880 L1600 1000 L0 1000Z" fill="#0b0605"/>
+    <circle cx="1170" cy="640" r="300" fill="url(#sun)" opacity=".85"/>
+    <path d="M940 0 L1060 0 L1240 760 L1120 760Z" fill="url(#ray)"/><path d="M1240 0 L1300 0 L1330 760 L1270 760Z" fill="url(#ray)" opacity=".7"/>
+    <path d="M0 640 L180 470 L300 560 L470 380 L640 560 L760 500 L900 600 L1040 430 L1140 520 L1260 400 L1420 560 L1600 470 L1600 1000 L0 1000Z" fill="#3a1a10" opacity=".8"/>
+    <path d="M1040 430 L1080 452 L1110 445 L1140 520 L1100 500 L1070 510Z" fill="#e9d6c2" opacity=".55"/>
+    <g fill="#24110b"><use href="#pine" transform="translate(120 600) scale(1.4)"/><use href="#pine" transform="translate(260 630) scale(1.1)"/><use href="#pine" transform="translate(420 610) scale(1.3)"/><use href="#pine" transform="translate(600 640) scale(1)"/><use href="#pine" transform="translate(1420 620) scale(1.2)"/><use href="#pine" transform="translate(1530 600) scale(1.4)"/></g>
+    <rect x="0" y="700" width="1600" height="80" fill="#e8a070" opacity=".08"/>
+    <g fill="#130805"><use href="#pine" transform="translate(40 640) scale(2.6)"/><use href="#pine" transform="translate(230 700) scale(2)"/><use href="#pine" transform="translate(350 660) scale(2.4)"/><use href="#pine" transform="translate(1500 660) scale(2.5)"/><use href="#pine" transform="translate(1340 720) scale(1.8)"/></g>
+    <path d="M0 860 C300 840 700 856 1000 848 C1250 842 1450 834 1600 840 L1600 1000 L0 1000Z" fill="#0b0605"/>
   </svg>
   <div class="fog"></div><div class="fog b"></div>
   <img class="beast" src="tiger.webp" alt="Bengal kaplanı">
@@ -104,7 +108,7 @@ nav .btn{min-height:42px;font-size:17px;padding:0 18px}
     <svg class="claw" viewBox="0 0 200 300" aria-hidden="true"><path d="M150 10 C110 110 80 190 40 290"/><path d="M180 30 C140 130 110 210 72 300"/><path d="M200 60 C168 150 140 228 106 300"/></svg>
     <p class="tag reveal" style="animation-delay:.25s">Yavru olarak doğ. Avlan, kaç, savaş ve büyü. Vahşi doğanın en güçlüsü olmak için hayatta kal.</p>
     <div class="cta reveal" style="animation-delay:.4s"><a class="btn fire" href="#indir">Ücretsiz indir</a><a class="btn line" href="#hayvanlar">Hayvanları gör</a></div>
-    <div class="meta reveal" style="animation-delay:.55s"><span><b>Windows</b></span><span><b>40</b> oyuncu / sunucu</span><span><b>10</b> hayvan</span><span><b>2</b> dünya</span></div>
+    <div class="meta reveal" style="animation-delay:.55s"><span><b>Windows</b></span><span><b>40</b> oyuncu / sunucu</span><span><b>9</b> hayvan</span><span><b>Karma Orman</b></span></div>
   </div>
   <div class="scroll" aria-hidden="true"></div>
 </header>
@@ -164,7 +168,7 @@ nav .btn{min-height:42px;font-size:17px;padding:0 18px}
         <div class="price" id="aprice">18.000 altın</div>
       </div>
     </div>
-    <p class="note">Değerler oyundan; tam yetişkin erkek için. Yavruyken hız ve hasar düşüktür. Ayrıca: Kaya Pitonu (18.000 altın) ve nadir Mozazor (35.000 altın).</p>
+    <p class="note">Değerler oyundan; tam yetişkin erkek için. Yavruyken hız ve hasar düşüktür. Ayrıca: Kaya Pitonu (18.000 altın).</p>
   </div>
 </section>
 
@@ -221,14 +225,14 @@ nav .btn{min-height:42px;font-size:17px;padding:0 18px}
     <div class="kicker">Neler var</div>
     <h2>Vahşi doğa <em>yaşıyor</em></h2>
     <div class="fgrid">
-      <div class="f"><div class="n">40</div><h3>Ücretsiz çevrimiçi sunucular</h3><p>Her dünyada 3 sunucu, her sunucuda 40 oyuncu. Aynı hava, aynı gece-gündüz; sohbet et, grup kur, savaş.</p></div>
+      <div class="f"><div class="n">40</div><h3>Ücretsiz çevrimiçi sunucular</h3><p>3 sunucu, her sunucuda 40 oyuncu. Aynı hava, aynı gece-gündüz; sohbet et, grup kur, savaş.</p></div>
       <div class="f"><div class="n">F</div><h3>Pusu ve av</h3><p>Otların arasında sinsice yaklaş, atıl, avını yakala ve ağzında taşı. Koku alarak izini sür.</p></div>
       <div class="f"><div class="n">☁</div><h3>Mevsimler ve hava</h3><p>Yağmur mevsimi, kuraklık, rüzgâr, sis. Her mevsim su ve av bulmayı değiştirir.</p></div>
       <div class="f"><div class="n">∞</div><h3>Canlı sürüler</h3><p>Zebra, bufalo ve ceylan sürüleri yavrularıyla dolaşır; tehlikede birlikte kaçar, bufalolar geri saldırır.</p></div>
       <div class="f"><div class="n">◆</div><h3>Nadir skinler</h3><p>Beyaz ve siyah kaplan, albino ve altın timsah, kutup ve kara kurt, zümrüt piton.</p></div>
       <div class="f"><div class="n">18</div><h3>Bulut kaydı</h3><p>18 hayvanlık slot. Hesabınla girersen ilerlemen buluta kaydedilir, her bilgisayarda devam edersin.</p></div>
     </div>
-    <div class="counters"><div data-to="10">0<small>Oynanabilir hayvan</small></div><div data-to="2">0<small>Dünya</small></div><div data-to="40">0<small>Oyuncu / sunucu</small></div><div data-to="1000">0<small>Kilo: en ağır hayvan</small></div></div>
+    <div class="counters"><div data-to="9">0<small>Oynanabilir hayvan</small></div><div data-to="10">0<small>Bölge</small></div><div data-to="40">0<small>Oyuncu / sunucu</small></div><div data-to="1000">0<small>Kilo: en ağır hayvan</small></div></div>
   </div>
 </section>
 
@@ -246,16 +250,25 @@ nav .btn{min-height:42px;font-size:17px;padding:0 18px}
 </style>
 <section class="band worlds" id="dunyalar">
   <div class="wrap">
-    <div class="kicker">İki dünya</div>
-    <h2>Savanadan <em>ormana</em></h2>
+    <div class="kicker">Karma Orman</div>
+    <h2>Tek dünya, <em>on bölge</em></h2>
+    <p class="lead">Çam ve meşe ormanı: şelaleden göle, gölden bataklığa akan nehir, iki dere, karlı bir dağ, mağaralar ve devrilmiş dev kütükler.</p>
     <div class="wgrid">
       <article class="world">
-        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="a1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a140e"/><stop offset=".6" stop-color="#d4622a"/><stop offset="1" stop-color="#ffc06a"/></linearGradient></defs><rect width="800" height="500" fill="url(#a1)"/><circle cx="560" cy="300" r="90" fill="#ffe2a0" opacity=".9"/><path d="M0 330 C220 310 480 325 800 315 L800 500 L0 500Z" fill="#8a4a20"/><g fill="#1a0a05"><rect x="196" y="250" width="8" height="90"/><ellipse cx="200" cy="248" rx="96" ry="16"/><rect x="646" y="292" width="5" height="40"/><ellipse cx="648" cy="290" rx="52" ry="9"/></g><path d="M0 380 C260 360 560 380 800 368 L800 500 L0 500Z" fill="#3a1a0a"/><g fill="#120604"><ellipse cx="400" cy="372" rx="24" ry="9"/><rect x="386" y="374" width="3" height="16"/><rect x="410" y="374" width="3" height="16"/><circle cx="422" cy="364" r="6"/><ellipse cx="460" cy="376" rx="20" ry="8"/><rect x="450" y="378" width="3" height="14"/><rect x="470" y="378" width="3" height="14"/></g></svg>
-        <div class="body"><h3>Savana</h3><p>Afrika ovası: geniş otlaklar, akasyalar, sahil, nehir ve bataklık.</p><div class="chips"><span>Ova</span><span>Sahil</span><span>Nehirler</span><span>Bataklık</span></div></div>
+        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26343a"/><stop offset="1" stop-color="#7d9a98"/></linearGradient></defs><rect width="800" height="500" fill="url(#w1)"/><path d="M180 80 L620 60 L640 360 L160 360Z" fill="#3a3c3a"/><path d="M370 70 L430 70 L450 360 L350 360Z" fill="#dfeef0" opacity=".85"><animate attributeName="opacity" values=".7;.95;.7" dur="2.4s" repeatCount="indefinite"/></path><ellipse cx="400" cy="380" rx="230" ry="40" fill="#5f8c8e"/><ellipse cx="400" cy="362" rx="90" ry="24" fill="#fff" opacity=".35"><animate attributeName="rx" values="80;110;80" dur="3s" repeatCount="indefinite"/></ellipse><g fill="#14201a"><g transform="translate(90 250) scale(1.6)"><path d="M0 0 L-12 30 L-5 30 L-20 62 L-8 62 L-28 100 L-4 100 L-4 116 L4 116 L4 100 L28 100 L8 62 L20 62 L5 30 L12 30Z"/></g><g transform="translate(170 270) scale(1.2)"><path d="M0 0 L-12 30 L-5 30 L-20 62 L-8 62 L-28 100 L-4 100 L-4 116 L4 116 L4 100 L28 100 L8 62 L20 62 L5 30 L12 30Z"/></g><g transform="translate(640 250) scale(1.5)"><path d="M0 0 L-12 30 L-5 30 L-20 62 L-8 62 L-28 100 L-4 100 L-4 116 L4 116 L4 100 L28 100 L8 62 L20 62 L5 30 L12 30Z"/></g><g transform="translate(720 270) scale(1.7)"><path d="M0 0 L-12 30 L-5 30 L-20 62 L-8 62 L-28 100 L-4 100 L-4 116 L4 116 L4 100 L28 100 L8 62 L20 62 L5 30 L12 30Z"/></g></g><path d="M0 430 C260 410 540 430 800 416 L800 500 L0 500Z" fill="#0d1511"/></svg>
+        <div class="body"><h3>Şelale Vadisi</h3><p>Kayalık yamaçtan derin havuza dökülen şelale. Yanında bir mağara var.</p><div class="chips"><span>Şelale</span><span>Mağara</span><span>Kayalar</span></div></div>
       </article>
       <article class="world">
-        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="a2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2420"/><stop offset="1" stop-color="#9fb2a4"/></linearGradient></defs><rect width="800" height="500" fill="url(#a2)"/><path d="M360 0 L300 500 L500 500 L440 0Z" fill="#fff6d8" opacity=".22"/><g fill="#4e6a5c"><path d="M80 360 L130 160 L180 360Z"/><path d="M600 360 L660 140 L720 360Z"/><path d="M500 360 L540 220 L580 360Z"/></g><path d="M0 350 C240 340 560 352 800 344 L800 500 L0 500Z" fill="#33493c"/><g fill="#101c16"><path d="M0 420 L70 140 L140 420Z"/><path d="M160 420 L220 180 L280 420Z"/><path d="M650 420 L720 120 L790 420Z"/><path d="M540 420 L590 200 L640 420Z"/></g><ellipse cx="400" cy="420" rx="140" ry="18" fill="#a9c4c6" opacity=".7"/><path d="M0 450 C260 440 540 456 800 444 L800 500 L0 500Z" fill="#0b130f"/></svg>
-        <div class="body"><h3>Karma Orman</h3><p>Çam ve meşe ormanı: sık ağaçlar, eğrelti otları, sisli tepeler, göl ve dere.</p><div class="chips"><span>Sık orman</span><span>Sis</span><span>Göl</span><span>Tepeler</span></div></div>
+        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="w2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2230"/><stop offset="1" stop-color="#b7c3c8"/></linearGradient></defs><rect width="800" height="500" fill="url(#w2)"/><path d="M120 380 L400 90 L520 200 L600 150 L760 380Z" fill="#4c5560"/><path d="M400 90 L455 150 L430 160 L400 140 L370 168 L345 150Z M600 150 L630 180 L585 186Z" fill="#f2f6f8"/><g fill="#18241d"><g transform="translate(60 330) scale(1.4)"><path d="M0 0 L-12 30 L-5 30 L-20 62 L-8 62 L-28 100 L-4 100 L-4 116 L4 116 L4 100 L28 100 L8 62 L20 62 L5 30 L12 30Z"/></g><g transform="translate(160 350) scale(1.1)"><path d="M0 0 L-12 30 L-5 30 L-20 62 L-8 62 L-28 100 L-4 100 L-4 116 L4 116 L4 100 L28 100 L8 62 L20 62 L5 30 L12 30Z"/></g><g transform="translate(660 330) scale(1.3)"><path d="M0 0 L-12 30 L-5 30 L-20 62 L-8 62 L-28 100 L-4 100 L-4 116 L4 116 L4 100 L28 100 L8 62 L20 62 L5 30 L12 30Z"/></g><g transform="translate(740 350) scale(1.6)"><path d="M0 0 L-12 30 L-5 30 L-20 62 L-8 62 L-28 100 L-4 100 L-4 116 L4 116 L4 100 L28 100 L8 62 L20 62 L5 30 L12 30Z"/></g></g><path d="M0 420 C300 400 560 420 800 406 L800 500 L0 500Z" fill="#0f1712"/></svg>
+        <div class="body"><h3>Karlı Dağ</h3><p>Tepesi her mevsim karlı. Zirvedeki Seyir Tepesi'nden bütün orman görünür.</p><div class="chips"><span>Kar</span><span>Seyir Tepesi</span></div></div>
+      </article>
+      <article class="world">
+        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="w3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1a14"/><stop offset=".6" stop-color="#c8703a"/><stop offset="1" stop-color="#f0b070"/></linearGradient></defs><rect width="800" height="500" fill="url(#w3)"/><circle cx="520" cy="300" r="70" fill="#ffe2a0" opacity=".85"/><rect y="320" width="800" height="180" fill="#5a3a2a"/><path d="M0 330 L800 330 L800 500 L0 500Z" fill="#7a5040" opacity=".6"/><ellipse cx="520" cy="360" rx="60" ry="8" fill="#ffd79a" opacity=".6"/><ellipse cx="360" cy="352" rx="40" ry="10" fill="#1d120c"/><g fill="#1a0e09"><g transform="translate(60 250) scale(1.5)"><path d="M0 0 L-12 30 L-5 30 L-20 62 L-8 62 L-28 100 L-4 100 L-4 116 L4 116 L4 100 L28 100 L8 62 L20 62 L5 30 L12 30Z"/></g><g transform="translate(150 270) scale(1.2)"><path d="M0 0 L-12 30 L-5 30 L-20 62 L-8 62 L-28 100 L-4 100 L-4 116 L4 116 L4 100 L28 100 L8 62 L20 62 L5 30 L12 30Z"/></g><g transform="translate(250 262) scale(1.0)"><path d="M0 0 L-12 30 L-5 30 L-20 62 L-8 62 L-28 100 L-4 100 L-4 116 L4 116 L4 100 L28 100 L8 62 L20 62 L5 30 L12 30Z"/></g><g transform="translate(650 250) scale(1.4)"><path d="M0 0 L-12 30 L-5 30 L-20 62 L-8 62 L-28 100 L-4 100 L-4 116 L4 116 L4 100 L28 100 L8 62 L20 62 L5 30 L12 30Z"/></g><g transform="translate(740 262) scale(1.6)"><path d="M0 0 L-12 30 L-5 30 L-20 62 L-8 62 L-28 100 L-4 100 L-4 116 L4 116 L4 100 L28 100 L8 62 L20 62 L5 30 L12 30Z"/></g></g></svg>
+        <div class="body"><h3>Büyük Göl</h3><p>Ortasında küçük bir ada olan girintili göl. Timsahlara dikkat.</p><div class="chips"><span>Ada</span><span>Timsahlar</span><span>Nehir</span></div></div>
+      </article>
+      <article class="world">
+        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="w4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2422"/><stop offset="1" stop-color="#8a9a90"/></linearGradient></defs><rect width="800" height="500" fill="url(#w4)"/><g fill="#2c3a33"><g transform="translate(120 250) scale(1.0)"><path d="M0 0 L-12 30 L-5 30 L-20 62 L-8 62 L-28 100 L-4 100 L-4 116 L4 116 L4 100 L28 100 L8 62 L20 62 L5 30 L12 30Z"/></g><g transform="translate(300 240) scale(1.2)"><path d="M0 0 L-12 30 L-5 30 L-20 62 L-8 62 L-28 100 L-4 100 L-4 116 L4 116 L4 100 L28 100 L8 62 L20 62 L5 30 L12 30Z"/></g><g transform="translate(520 250) scale(1.0)"><path d="M0 0 L-12 30 L-5 30 L-20 62 L-8 62 L-28 100 L-4 100 L-4 116 L4 116 L4 100 L28 100 L8 62 L20 62 L5 30 L12 30Z"/></g><g transform="translate(690 240) scale(1.2)"><path d="M0 0 L-12 30 L-5 30 L-20 62 L-8 62 L-28 100 L-4 100 L-4 116 L4 116 L4 100 L28 100 L8 62 L20 62 L5 30 L12 30Z"/></g></g><rect y="320" width="800" height="180" fill="#3a4a40"/><ellipse cx="260" cy="380" rx="120" ry="14" fill="#7d958c" opacity=".7"/><ellipse cx="560" cy="410" rx="150" ry="16" fill="#7d958c" opacity=".6"/><rect x="-100" y="300" width="1000" height="70" fill="#dfe6e2" opacity=".28"><animate attributeName="x" values="-100;-40;-100" dur="14s" repeatCount="indefinite"/></rect><path d="M0 440 C260 430 540 446 800 434 L800 500 L0 500Z" fill="#0f1512"/></svg>
+        <div class="body"><h3>Sisli Bataklık</h3><p>Nehrin döküldüğü sığ sular, sazlıklar ve yarı batık kütükler. Hep sisli.</p><div class="chips"><span>Sis</span><span>Sazlık</span><span>Kütükler</span></div></div>
       </article>
     </div>
   </div>
@@ -329,8 +342,7 @@ footer ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px}
         <li>Kurt modeli: "Wolf", Grab3D (grab3d.com), CC0. Kemik, animasyon ve renk çeşitleri eklendi.</li>
         <li>Dişi aslan modeli: "Free strong lioness - 4k", Pedro B. Goulart (Pebegou), Sketchfab, CC BY 4.0. Kaplanın kas detayları bu modelden aktarıldı.</li>
         <li>Kartal modeli: "animated EAGLE", Asim3d, Sketchfab, CC BY 4.0. Duruş, yürüme, dalış ve av kapma animasyonları eklendi.</li>
-        <li>Mozazor modeli: "Tylosaurus", Julian Johnson-Mortimer, Sketchfab, CC BY 4.0. Sadeleştirildi, iskelet ve çene eklendi.</li>
-        <li>Doku, gökyüzü (HDRI), kaya ve çam dokuları: Poly Haven (polyhaven.com), CC0.</li>
+                <li>Doku, gökyüzü (HDRI), kaya ve çam dokuları: Poly Haven (polyhaven.com), CC0.</li>
         <li>Ayı sesleri: U.S. Fish &amp; Wildlife Service, OpenGameArt "Bear Growls", CC0. Ayak sesleri: "Fantozzi's Footsteps", Fantozzi, CC0.</li>
         <li>Yazı tipleri: Barlow ve Barlow Condensed, Titan One (logo), SIL Open Font License. Oyun motoru: Godot Engine, MIT lisansı.</li>
       </ul>
@@ -347,7 +359,7 @@ const A=[
  {k:"wolf",tr:"Kurt",n:"Gri Kurt",l:"Canis lupus",d:"Etçil",desc:"Hızlı ve dayanıklı. Atılıp boğazdan ısırır, ulumasıyla sürüsünü çağırır.",hp:190,bite:17,run:37,spr:60,kg:55,p:"Bedava",sk:["F · Atıl ve ısır","1 · Uluma"]},
  {k:"crocodile",tr:"Timsah",n:"Tuzlu Su Timsahı",l:"Crocodylus porosus",d:"Etçil",desc:"Dünyanın en büyük sürüngeni. Suda pusu kurar, avını suya çekip döndürür.",hp:520,bite:28,run:17,spr:28,kg:1000,p:"20.000 altın",sk:["F · Yakala","Ölüm döndürmesi"]},
  {k:"zebra",tr:"Zebra",n:"Zebra",l:"Equus quagga",d:"Otçul",desc:"Sürü hayvanı; tehlikede hızla kaçar, yaklaşanı sert bir çifteyle karşılar.",hp:280,bite:10,run:35,spr:55,kg:320,p:"5.000 altın",sk:["Çifte","E · Otlama"]},
- {k:"gazelle",tr:"Ceylan",n:"Ceylan",l:"Aepyceros melampus",d:"Otçul",desc:"Savananın en hızlı kaçanı. Çeviklik ve dikkatle hayatta kalır.",hp:130,bite:7,run:39,spr:62,kg:60,p:"Bedava",sk:["Çok hızlı","Çifte"]},
+ {k:"gazelle",tr:"Ceylan",n:"Ceylan",l:"Aepyceros melampus",d:"Otçul",desc:"Ormanın en hızlı kaçanı. Çeviklik ve dikkatle hayatta kalır.",hp:130,bite:7,run:39,spr:62,kg:60,p:"Bedava",sk:["Çok hızlı","Çifte"]},
  {k:"eagle",tr:"Kartal",n:"Kel Kartal",l:"Haliaeetus leucocephalus",d:"Etçil",desc:"Gökyüzünün avcısı. Yüksekten süzülür, dalışa geçip küçük avı pençesiyle kapar.",hp:120,bite:12,run:0,spr:0,kg:5,p:"8.000 altın",sk:["Space · Uçuş","Sol tık · Dalış"]}
 ];
 const $=id=>document.getElementById(id);
