@@ -50,9 +50,76 @@ nav .btn{min-height:42px;font-size:17px;padding:0 18px}
 <nav id="nav">
   <a class="brand" href="#top"><img src="icon.png" alt="" width="34" height="34"><span>SAVAGE REALM</span></a>
   <div class="links"><a href="#hayvanlar">Hayvanlar</a><a href="#buyume">Büyüme</a><a href="#dunyalar">Dünya</a><a href="#magaza">Mağaza</a></div>
+  <button class="acct-btn" id="acctBtn" type="button" aria-label="Giriş yap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="t">Giriş yap</span></button>
   <a class="btn fire" href="#indir">Oyna</a>
 </nav>
 
+
+<style>
+.acct-btn{min-height:42px;padding:0 16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);color:var(--ink);font:800 17px "Barlow Condensed",sans-serif;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;gap:8px;max-width:220px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.acct-btn:hover{border-color:var(--glow);color:var(--glow)}
+.acct-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.acct-btn .dot{width:9px;height:9px;border-radius:50%;background:#6fdc6f;flex:none}
+dialog.acct{border:1px solid var(--line);background:#150f0c;color:var(--ink);padding:0;width:min(460px,94vw);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog.acct.wide{width:min(760px,94vw)}
+dialog.acct::backdrop{background:rgba(5,3,2,.72);backdrop-filter:blur(4px)}
+.acct .head{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.acct .head img{width:40px;height:40px;border-radius:10px}
+.acct .head h3{font-size:26px;margin-right:auto}
+.acct .x{width:44px;height:44px;background:none;border:0;color:var(--mute);font-size:24px;cursor:pointer}
+.acct .x:hover{color:#fff}
+.acct .body{padding:20px}
+.acct .tabs{display:flex;gap:6px;margin-bottom:18px}
+.acct .tabs button{flex:1;min-height:44px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink);font:800 17px "Barlow Condensed",sans-serif;text-transform:uppercase;cursor:pointer}
+.acct .tabs button[aria-selected=true]{background:linear-gradient(90deg,var(--blood),var(--ember));border-color:transparent}
+.acct label{display:block;font-weight:700;margin:12px 0 6px}
+.acct input{width:100%;min-height:48px;padding:0 14px;background:#0e0a08;border:1px solid rgba(255,255,255,.18);color:var(--ink);font:16px Barlow,sans-serif}
+.acct input:focus{outline:2px solid var(--ember);border-color:transparent}
+.acct .btn{width:100%;margin-top:18px}
+.acct .msg{min-height:24px;margin-top:12px;font-weight:600}
+.acct .msg.err{color:#ff8a70}.acct .msg.ok{color:#8fe08f}
+.acct .link{background:none;border:0;color:var(--glow);font:600 15px Barlow,sans-serif;cursor:pointer;padding:10px 0;text-decoration:underline}
+.acct .note{color:var(--mute);font-size:14px;margin:14px 0 0}
+.acct .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.acct .stat2{background:rgba(255,255,255,.04);border:1px solid var(--line);padding:12px 14px}
+.acct .stat2 b{display:block;font:800 30px "Barlow Condensed",sans-serif;color:var(--glow)}
+.acct .stat2 span{color:var(--mute);font-size:14px;font-weight:600}
+.acct .pets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.acct .pet{background:rgba(255,255,255,.04);border:1px solid var(--line);padding:10px;text-align:center}
+.acct .pet img{width:100%;height:84px;object-fit:contain}
+.acct .pet strong{display:block;font:800 19px "Barlow Condensed",sans-serif;text-transform:uppercase;margin-top:6px}
+.acct .pet small{color:var(--mute)}
+.acct .pet .gbar{height:6px;background:rgba(255,255,255,.1);margin-top:6px}
+.acct .pet .gbar i{display:block;height:100%;background:linear-gradient(90deg,var(--blood),var(--glow))}
+.acct-btn svg{width:18px;height:18px;flex:none}
+nav .links a{flex:none}
+@media(max-width:760px){.acct-btn{padding:0;width:42px;justify-content:center;flex:none}.acct-btn .t{display:none}.acct-btn .dot{position:absolute;margin:-20px -20px 0 0}.acct-btn{position:relative}nav{gap:10px}nav .links{min-width:0}}
+</style>
+<dialog class="acct" id="authDlg" aria-labelledby="authTitle">
+  <div class="head"><img src="icon.png" alt=""><h3 id="authTitle">Hesap</h3><button class="x" type="button" data-close aria-label="Kapat">✕</button></div>
+  <div class="body">
+    <div class="tabs" role="tablist"><button type="button" role="tab" id="tabIn" aria-selected="true">Giriş yap</button><button type="button" role="tab" id="tabUp" aria-selected="false">Kayıt ol</button></div>
+    <form id="authForm" novalidate>
+      <label for="aMail">E-posta</label><input id="aMail" type="email" autocomplete="email" required>
+      <label for="aPass">Şifre</label><input id="aPass" type="password" autocomplete="current-password" required minlength="6">
+      <div id="pass2Wrap" hidden><label for="aPass2">Şifre (tekrar)</label><input id="aPass2" type="password" autocomplete="new-password"></div>
+      <button class="btn fire" id="authGo" type="submit">Giriş yap</button>
+      <div class="msg" id="authMsg" role="status" aria-live="polite"></div>
+      <button type="button" class="link" id="forgot">Şifremi unuttum</button>
+    </form>
+    <p class="note">Oyundaki hesabınla giriş yapabilirsin. Burada açtığın hesapla da oyuna girersin; hayvanların ve altının ikisinde de aynı.</p>
+  </div>
+</dialog>
+<dialog class="acct wide" id="meDlg" aria-labelledby="meTitle">
+  <div class="head"><img src="icon.png" alt=""><h3 id="meTitle">Hesabım</h3><button class="x" type="button" data-close aria-label="Kapat">✕</button></div>
+  <div class="body">
+    <p style="margin:0 0 14px;color:var(--mute)" id="meMail"></p>
+    <div class="stats"><div class="stat2"><b id="meGold">–</b><span>Altın</span></div><div class="stat2"><b id="mePets">–</b><span>Hayvan</span></div><div class="stat2"><b id="meSkins">–</b><span>Skin</span></div></div>
+    <div class="pets" id="mePetList"></div>
+    <p class="note" id="meNote"></p>
+    <button class="btn line" type="button" id="logout" style="margin-top:18px">Çıkış yap</button>
+  </div>
+</dialog>
 <style>
 .hero{position:relative;height:100vh;min-height:620px;max-height:1000px;overflow:hidden;background:#0b0706}
 .hero .scene{position:absolute;inset:0;width:100%;height:100%}
@@ -412,6 +479,80 @@ const ro=new ResizeObserver(size);ro.observe(cv);
 for(let i=0;i<70;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*2+.6,s:Math.random()*.0012+.0004,w:Math.random()*6.28,a:Math.random()*.6+.3});
 function tick(){cx.clearRect(0,0,W,H);for(const p of P){p.y-=p.s;p.w+=.02;if(p.y<-.02){p.y=1.02;p.x=Math.random()}const x=(p.x+Math.sin(p.w)*.01)*W,y=p.y*H;cx.beginPath();cx.arc(x,y,p.r*devicePixelRatio,0,6.28);cx.fillStyle=`rgba(255,${140+Math.round(p.a*80)},70,${p.a*(1-Math.abs(.5-p.y))})`;cx.fill()}if(!reduce)requestAnimationFrame(tick)}
 tick();
+}
+</script>
+
+<script>
+{
+/* Oyunla aynı hesap sistemi (Firebase). Oyundaki hesapla siteye, sitedeki hesapla oyuna girilir. */
+const KEY="AIzaSyAJ4ItD6sHqzdlObLiZe17Fue2DcGZyRnI";
+const DB="https://apexsurvival-2da69-default-rtdb.europe-west1.firebasedatabase.app";
+const REQUIRE_LOGIN=false; // true yapılırsa site giriş yapmadan görünmez
+const AUTH="https://identitytoolkit.googleapis.com/v1/accounts:";
+const $=id=>document.getElementById(id);
+const store={get(){try{return JSON.parse(localStorage.getItem("sr_auth")||"null")}catch(e){return null}},set(v){try{v?localStorage.setItem("sr_auth",JSON.stringify(v)):localStorage.removeItem("sr_auth")}catch(e){}}};
+let auth=store.get();
+const ERR={EMAIL_EXISTS:"Bu e-posta ile zaten bir hesap var. Giriş yap.",INVALID_EMAIL:"E-posta adresi geçersiz.",WEAK_PASSWORD:"Şifre en az 6 karakter olmalı.",EMAIL_NOT_FOUND:"E-posta ya da şifre yanlış.",INVALID_PASSWORD:"E-posta ya da şifre yanlış.",INVALID_LOGIN_CREDENTIALS:"E-posta ya da şifre yanlış.",USER_DISABLED:"Bu hesap kapatılmış.",TOO_MANY_ATTEMPTS_TRY_LATER:"Çok fazla deneme yapıldı. Biraz sonra tekrar dene.",MISSING_PASSWORD:"Şifre yaz.",MISSING_EMAIL:"E-posta yaz.",NETWORK:"İnternete bağlanılamadı."};
+const errText=c=>ERR[String(c||"").split(" ")[0].split(":")[0]]||("Bir hata oldu: "+c);
+async function post(url,body,form){
+  try{const r=await fetch(url,{method:"POST",headers:{"Content-Type":form?"application/x-www-form-urlencoded":"application/json"},body:form?body:JSON.stringify(body)});
+    const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error((d.error&&d.error.message)||"HATA");return d}
+  catch(e){throw new Error(e.message==="Failed to fetch"?"NETWORK":e.message)}
+}
+function take(d){auth={id:d.idToken||d.id_token,rt:d.refreshToken||d.refresh_token||(auth&&auth.rt),uid:d.localId||d.user_id||(auth&&auth.uid),email:d.email||(auth&&auth.email),exp:Date.now()+(+(d.expiresIn||d.expires_in||3600)-60)*1000};store.set(auth)}
+async function token(){
+  if(!auth)return null;if(auth.id&&Date.now()<auth.exp)return auth.id;
+  try{take(await post("https://securetoken.googleapis.com/v1/token?key="+KEY,"grant_type=refresh_token&refresh_token="+encodeURIComponent(auth.rt),true));return auth.id}
+  catch(e){if(e.message!=="NETWORK"){auth=null;store.set(null);paint()}return null}
+}
+let mode="in";
+function setMode(m){mode=m;$("tabIn").setAttribute("aria-selected",m==="in");$("tabUp").setAttribute("aria-selected",m==="up");$("pass2Wrap").hidden=m!=="up";$("authGo").textContent=m==="in"?"Giriş yap":"Hesap aç";$("aPass").autocomplete=m==="in"?"current-password":"new-password";$("authTitle").textContent=m==="in"?"Giriş yap":"Kayıt ol";msg("")}
+function msg(t,ok){const m=$("authMsg");m.textContent=t;m.className="msg"+(t?(ok?" ok":" err"):"")}
+$("tabIn").onclick=()=>setMode("in");$("tabUp").onclick=()=>setMode("up");
+$("authForm").addEventListener("submit",async e=>{
+  e.preventDefault();const mail=$("aMail").value.trim(),pw=$("aPass").value;
+  if(!mail)return msg(ERR.MISSING_EMAIL);if(!pw)return msg(ERR.MISSING_PASSWORD);
+  if(mode==="up"&&pw!==$("aPass2").value)return msg("Şifreler aynı değil.");
+  $("authGo").disabled=true;msg("Bekle...",true);
+  try{
+    const d=await post(AUTH+(mode==="in"?"signInWithPassword":"signUp")+"?key="+KEY,{email:mail,password:pw,returnSecureToken:true});
+    take(d);
+    if(mode==="up"){post(AUTH+"sendOobCode?key="+KEY,{requestType:"VERIFY_EMAIL",idToken:auth.id}).catch(()=>{});msg("Hesabın açıldı! Doğrulama e-postası gönderildi.",true)}
+    else msg("Giriş yapıldı.",true);
+    $("aPass").value="";$("aPass2").value="";paint();
+    setTimeout(()=>{$("authDlg").close();if(REQUIRE_LOGIN)gate(false);openMe()},700);
+  }catch(err){msg(errText(err.message))}
+  finally{$("authGo").disabled=false}
+});
+$("forgot").onclick=async()=>{const mail=$("aMail").value.trim();if(!mail)return msg("Önce e-posta adresini yaz.");
+  try{await post(AUTH+"sendOobCode?key="+KEY,{requestType:"PASSWORD_RESET",email:mail});msg("Şifre sıfırlama e-postası gönderildi. Gelen kutunu (ve spam klasörünü) kontrol et.",true)}catch(err){msg(errText(err.message))}};
+document.querySelectorAll("dialog.acct [data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+document.querySelectorAll("dialog.acct").forEach(d=>d.addEventListener("click",e=>{if(e.target===d&&!(REQUIRE_LOGIN&&!auth))d.close()}));
+$("logout").onclick=()=>{auth=null;store.set(null);paint();$("meDlg").close();if(REQUIRE_LOGIN)gate(true)};
+const ICO=$("acctBtn").querySelector("svg").outerHTML;
+function paint(){const b=$("acctBtn");b.innerHTML=ICO+(auth?'<span class="dot"></span>':'')+'<span class="t"></span>';b.querySelector(".t").textContent=auth?(auth.email||"Hesabım").split("@")[0]:"Giriş yap";b.setAttribute("aria-label",auth?"Hesabım":"Giriş yap")}
+$("acctBtn").onclick=()=>auth?openMe():(setMode("in"),$("authDlg").showModal());
+/* Oyunun kayıt dosyası (Godot ConfigFile) okunur: altın, hayvanlar, skinler */
+function parseCfg(txt){const out={};let sec="";const lines=String(txt).split(/\r?\n/);let key=null,buf="";
+  const flush=()=>{if(key!==null){let v=buf.trim().replace(/PackedStringArray\(/g,"[").replace(/Array\[[A-Za-z]+\]\(/g,"[").replace(/\)\s*$/,m=>m).replace(/&"/g,'"');try{(out[sec]=out[sec]||{})[key]=JSON.parse(v.replace(/\(\s*(?=[\]\s,])/g,""))}catch(e){(out[sec]=out[sec]||{})[key]=v}}key=null;buf=""};
+  for(const ln of lines){const m=ln.match(/^\[(.+)\]\s*$/);if(m){flush();sec=m[1];continue}const k=ln.match(/^([A-Za-z0-9_]+)=(.*)$/);if(k){flush();key=k[1];buf=k[2]}else if(key!==null)buf+="\n"+ln}flush();return out}
+const NAMES={tiger:"Kaplan",bear:"Ayı",buffalo:"Bufalo",wolf:"Kurt",crocodile:"Timsah",zebra:"Zebra",gazelle:"Ceylan",eagle:"Kartal",python:"Piton"};
+const IMG=new Set(["tiger","bear","buffalo","wolf","crocodile","zebra","gazelle","eagle"]);
+const short=n=>{n=+n||0;return n>=1e6?(Math.floor(n/1e4)/100).toString().replace(".",",")+"M":n>=1e3?(Math.floor(n/100)/10).toString().replace(".",",")+"K":String(n)};
+async function openMe(){
+  $("meDlg").showModal();$("meMail").textContent=auth?auth.email:"";$("meGold").textContent="…";$("mePets").textContent="…";$("meSkins").textContent="…";$("mePetList").innerHTML="";$("meNote").textContent="Kayıt yükleniyor...";
+  const t=await token();if(!t){$("meNote").textContent="Bağlanılamadı. Biraz sonra tekrar dene.";return}
+  try{const r=await fetch(DB+"/saves/"+auth.uid+".json?auth="+encodeURIComponent(t));const d=await r.json();
+    if(!d||!d.data){$("meGold").textContent="0";$("mePets").textContent="0";$("meSkins").textContent="0";$("meNote").textContent="Henüz oyunda kaydın yok. Oyunu açıp bu hesapla giriş yapınca hayvanların burada görünür.";return}
+    const c=parseCfg(d.data),w=c.wallet||{},a=c.animals||{};const slots=Array.isArray(a.slots)?a.slots:[];
+    $("meGold").textContent=short(w.coins);$("mePets").textContent=slots.length;$("meSkins").textContent=Array.isArray(w.skins)?w.skins.length:0;
+    $("mePetList").innerHTML=slots.map(s=>{const sp=String(s.species||""),g=Math.max(0,Math.min(100,+s.growth||0));const img=IMG.has(sp)?`${sp}${g<50?"_cub":""}.webp`:"icon256.webp";
+      return `<div class="pet"><img src="${img}" alt="" loading="lazy"><strong>${String(s.name||NAMES[sp]||sp).replace(/[<>&]/g,"")}</strong><small>${NAMES[sp]||sp} · %${Math.round(g)}</small><div class="gbar"><i style="width:${g}%"></i></div></div>`}).join("");
+    const when=d.t?new Date(d.t*1000).toLocaleString("tr-TR"):"";$("meNote").textContent=when?"Son kayıt: "+when+" (oyundan bulut kaydı)":"";
+  }catch(e){$("meNote").textContent="Kayıt okunamadı."}
+}
+function gate(on){if(on&&!auth){setMode("in");$("authDlg").showModal()}}
+paint();if(REQUIRE_LOGIN)gate(true);
 }
 </script>
 </body>
